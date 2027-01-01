@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://gamifyhr-india.example/sitemap.xml

@@ -1,0 +1,1819 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GAMIFYHR INDIA — AI-Powered Gamification & People Analytics Research Platform</title>
+  <meta name="description" content="Explore how AI-powered gamification can support employee engagement, learning effectiveness, and talent retention across Indian organisations. Play Productivity Quest and inspect interactive People Analytics." />
+  <meta property="og:title" content="GAMIFYHR INDIA — Transforming Human Potential into Measurable Progress" />
+  <meta property="og:description" content="Enterprise HR technology prototype combining gamification, behavioural science, Productivity Quest simulation, and People Analytics." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: { 950: '#0b0e1c', 900: '#101426', 800: '#161b33', 700: '#1e2544', 600: '#283158' },
+            purple: { DEFAULT: '#7657FF', light: '#957BFF', dark: '#5b3ee6' },
+            cyan: { DEFAULT: '#27D9E8', light: '#6be6f0', dark: '#14b2c2' },
+            softwhite: '#F7F8FC',
+            slatex: '#8992A8',
+            accentgreen: '#36D399'
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Space Grotesk', 'Inter', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "GAMIFYHR INDIA",
+    "applicationCategory": "BusinessApplication",
+    "description": "Research-oriented HR technology prototype exploring AI-powered gamification, workplace simulation, and people analytics in Indian organisations."
+  }
+  </script>
+  <style>
+    :root {
+      --navy: #101426;
+      --purple: #7657FF;
+      --cyan: #27D9E8;
+      --softwhite: #F7F8FC;
+      --slate: #8992A8;
+      --green: #36D399;
+    }
+    body {
+      background-color: #101426;
+      color: #F7F8FC;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+    .font-display { font-family: 'Space Grotesk', 'Inter', sans-serif; }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .glass {
+      background: rgba(22, 27, 51, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(137, 146, 168, 0.18);
+    }
+    .glass-light {
+      background: rgba(255, 255, 255, 0.04);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+    }
+    .hero-grid {
+      background-image:
+        linear-gradient(rgba(118, 87, 255, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(39, 217, 232, 0.05) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-18px) scale(1.03); }
+    }
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 0.78; }
+    }
+    .float-orb { animation: floatSlow 9s ease-in-out infinite; }
+    .float-orb-delay { animation: floatSlow 12s ease-in-out infinite reverse; }
+    .glow-pulse { animation: pulseGlow 5s ease-in-out infinite; }
+    .page-view { display: none; }
+    .page-view.active { display: block; animation: fadeInUp 0.35s ease both; }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .nav-btn.active {
+      color: #27D9E8;
+      background: rgba(39, 217, 232, 0.1);
+    }
+    .card-hover {
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-4px);
+      border-color: rgba(118, 87, 255, 0.5);
+      box-shadow: 0 18px 40px -20px rgba(118, 87, 255, 0.45);
+    }
+    .progress-fill { transition: width 0.65s cubic-bezier(0.22, 1, 0.36, 1); }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-purple/40 selection:text-white">
+
+  <!-- Toast Notification -->
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-[100] hidden max-w-sm rounded-xl glass border-cyan/40 px-4 py-3 text-sm text-white shadow-2xl">
+    <div class="flex items-start gap-3">
+      <i data-lucide="check-circle-2" class="w-5 h-5 text-accentgreen shrink-0 mt-0.5"></i>
+      <span id="toast-msg"></span>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation -->
+  <header class="sticky top-0 z-50 border-b border-white/10 bg-navy-900/85 backdrop-blur-xl">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex h-16 items-center justify-between gap-4">
+        <button type="button" data-nav="home" class="flex items-center gap-2.5 text-left focus:outline-none focus:ring-2 focus:ring-cyan rounded-lg">
+          <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-purple to-cyan shadow-lg shadow-purple/25">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 2L20 6.5V17.5L12 22L4 17.5V6.5L12 2Z" stroke="#101426" stroke-width="2.2" fill="#F7F8FC" fill-opacity="0.9"/>
+              <path d="M8.5 13.5L11 16L16 9.5" stroke="#7657FF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="leading-tight">
+            <span class="block font-display text-sm sm:text-base font-bold tracking-wide text-white">GAMIFYHR <span class="text-cyan">INDIA</span></span>
+            <span class="hidden sm:block text-[10px] font-medium uppercase tracking-[0.14em] text-slatex">HR Tech &amp; Research Lab</span>
+          </span>
+        </button>
+
+        <nav aria-label="Primary Navigation" class="hidden xl:flex items-center gap-1">
+          <button type="button" data-nav="home" class="nav-btn active rounded-lg px-3 py-2 text-xs font-semibold uppercase tracking-wider text-slatex hover:text-white transition">Home</button>
+          <button type="button" data-nav="about" class="nav-btn rounded-lg px-3 py-2 text-xs font-semibold uppercase tracking-wider text-slatex hover:text-white transition">About</button>
+          <button type="button" data-nav="gamification" class="nav-btn rounded-lg px-3 py-2 text-xs font-semibold uppercase tracking-wider text-slatex hover:text-white transition">Gamification</button>
+          <button type="button" data-nav="lab" class="nav-btn rounded-lg px-3 py-2 text-xs font-semibold uppercase tracking-wider text-slatex hover:text-white transition">Productivity Lab</button>
+          <button type="button" data-nav="analytics" class="nav-btn rounded-lg px-3 py-2 text-xs font-semibold uppercase tracking-wider text-slatex hover:text-white transition">AI &amp; Analytics</button>
+          <button type="button" data-nav="research" class="nav-btn rounded-lg px-3 py-2 text-xs font-semibold uppercase tracking-wider text-slatex hover:text-white transition">Research Hub</button>
+          <button type="button" data-nav="blog" class="nav-btn rounded-lg px-3 py-2 text-xs font-semibold uppercase tracking-wider text-slatex hover:text-white transition">Blog</button>
+          <button type="button" data-nav="contact" class="nav-btn rounded-lg px-3 py-2 text-xs font-semibold uppercase tracking-wider text-slatex hover:text-white transition">Contact</button>
+        </nav>
+
+        <div class="flex items-center gap-2">
+          <button type="button" data-nav="lab" class="hidden sm:inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-purple to-cyan px-3.5 py-2 text-xs font-bold text-navy-950 shadow-lg shadow-purple/25 hover:opacity-95 transition">
+            <i data-lucide="gamepad-2" class="w-3.5 h-3.5"></i>
+            Launch Quest
+          </button>
+          <button type="button" id="mobile-menu-btn" aria-label="Toggle Menu" aria-expanded="false" class="xl:hidden inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 text-white hover:bg-white/5">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobile-menu" class="hidden xl:hidden border-t border-white/10 bg-navy-900/95 px-4 pb-4 pt-2">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+        <button type="button" data-nav="home" class="nav-btn active rounded-lg px-3 py-2.5 text-left text-xs font-semibold uppercase tracking-wider text-slatex hover:text-white">Home</button>
+        <button type="button" data-nav="about" class="nav-btn rounded-lg px-3 py-2.5 text-left text-xs font-semibold uppercase tracking-wider text-slatex hover:text-white">About</button>
+        <button type="button" data-nav="gamification" class="nav-btn rounded-lg px-3 py-2.5 text-left text-xs font-semibold uppercase tracking-wider text-slatex hover:text-white">Gamification</button>
+        <button type="button" data-nav="lab" class="nav-btn rounded-lg px-3 py-2.5 text-left text-xs font-semibold uppercase tracking-wider text-slatex hover:text-white">Productivity Lab</button>
+        <button type="button" data-nav="analytics" class="nav-btn rounded-lg px-3 py-2.5 text-left text-xs font-semibold uppercase tracking-wider text-slatex hover:text-white">AI &amp; Analytics</button>
+        <button type="button" data-nav="research" class="nav-btn rounded-lg px-3 py-2.5 text-left text-xs font-semibold uppercase tracking-wider text-slatex hover:text-white">Research Hub</button>
+        <button type="button" data-nav="blog" class="nav-btn rounded-lg px-3 py-2.5 text-left text-xs font-semibold uppercase tracking-wider text-slatex hover:text-white">Blog</button>
+        <button type="button" data-nav="contact" class="nav-btn rounded-lg px-3 py-2.5 text-left text-xs font-semibold uppercase tracking-wider text-slatex hover:text-white">Contact</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== VIEW: HOME ==================== -->
+    <section id="view-home" class="page-view active">
+      <!-- Hero -->
+      <div class="relative overflow-hidden hero-grid border-b border-white/10">
+        <div class="pointer-events-none absolute -top-28 -left-24 h-80 w-80 rounded-full bg-purple/25 blur-3xl float-orb glow-pulse"></div>
+        <div class="pointer-events-none absolute top-20 -right-24 h-96 w-96 rounded-full bg-cyan/20 blur-3xl float-orb-delay glow-pulse"></div>
+
+        <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
+          <div class="grid lg:grid-cols-12 gap-12 items-center">
+            <div class="lg:col-span-6 space-y-6">
+              <div class="inline-flex items-center gap-2 rounded-full border border-cyan/30 bg-cyan/10 px-3.5 py-1.5 text-xs font-semibold text-cyan">
+                <span class="h-2 w-2 rounded-full bg-accentgreen"></span>
+                Transforming Human Potential into Measurable Progress
+              </div>
+              <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.08]">
+                THE FUTURE OF WORK IS <span class="bg-gradient-to-r from-purple-light via-cyan to-accentgreen bg-clip-text text-transparent">PLAYING SMARTER.</span>
+              </h1>
+              <p class="text-base sm:text-lg text-slatex leading-relaxed max-w-xl">
+                Discover how AI-powered gamification can transform employee engagement, learning effectiveness and talent development across Indian organisations.
+              </p>
+              <div class="flex flex-wrap gap-3 pt-1">
+                <button type="button" data-nav="lab" class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-purple to-cyan px-5 py-3 text-sm font-bold text-navy-950 shadow-lg shadow-purple/30 hover:opacity-95 transition">
+                  <i data-lucide="play" class="w-4 h-4"></i>
+                  Explore Productivity Lab
+                </button>
+                <button type="button" data-nav="gamification" class="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-5 py-3 text-sm font-semibold text-white hover:bg-white/10 transition">
+                  Discover Gamified HR
+                </button>
+                <button type="button" data-nav="research" class="inline-flex items-center gap-2 rounded-xl border border-purple/40 bg-purple/10 px-5 py-3 text-sm font-semibold text-purple-light hover:bg-purple/20 transition">
+                  Explore Research
+                </button>
+              </div>
+              <p class="text-xs text-slatex/90 flex items-center gap-2">
+                <i data-lucide="shield-check" class="w-4 h-4 text-accentgreen shrink-0"></i>
+                Research prototype built for transparency — all metrics in previews are clearly labelled demonstration data.
+              </p>
+            </div>
+
+            <!-- Animated Product Dashboard Preview -->
+            <div class="lg:col-span-6">
+              <div class="glass rounded-2xl p-5 sm:p-6 shadow-2xl border border-white/15">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-white/10">
+                  <div class="flex items-center gap-2">
+                    <span class="h-2.5 w-2.5 rounded-full bg-rose-400/80"></span>
+                    <span class="h-2.5 w-2.5 rounded-full bg-amber-400/80"></span>
+                    <span class="h-2.5 w-2.5 rounded-full bg-accentgreen/80"></span>
+                    <span class="ml-2 text-xs font-semibold text-white/80">Enterprise Overview Preview</span>
+                  </div>
+                  <span class="rounded-full bg-amber-400/15 border border-amber-400/40 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-amber-300">
+                    Demonstration Data
+                  </span>
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 my-5">
+                  <div class="rounded-xl bg-navy-900/70 border border-white/10 p-3.5">
+                    <span class="text-[11px] text-slatex block">Engagement Index</span>
+                    <span class="font-display text-2xl font-bold text-cyan tabular counter" data-target="78">0</span><span class="text-xs text-slatex">/100</span>
+                    <span class="mt-1 block text-[10px] text-accentgreen">Sample index</span>
+                  </div>
+                  <div class="rounded-xl bg-navy-900/70 border border-white/10 p-3.5">
+                    <span class="text-[11px] text-slatex block">Learning Completion</span>
+                    <span class="font-display text-2xl font-bold text-purple-light tabular counter" data-target="84">0</span><span class="text-xs text-slatex">%</span>
+                    <span class="mt-1 block text-[10px] text-slatex">Fictional cohort</span>
+                  </div>
+                  <div class="col-span-2 sm:col-span-1 rounded-xl bg-navy-900/70 border border-white/10 p-3.5">
+                    <span class="text-[11px] text-slatex block">Team Participation</span>
+                    <span class="font-display text-2xl font-bold text-accentgreen tabular counter" data-target="72">0</span><span class="text-xs text-slatex">%</span>
+                    <span class="mt-1 block text-[10px] text-slatex">Illustrative rate</span>
+                  </div>
+                </div>
+
+                <div class="space-y-3.5">
+                  <div>
+                    <div class="flex justify-between text-xs mb-1.5">
+                      <span class="text-white/90 font-medium">Productivity Challenge Progress</span>
+                      <span class="tabular text-cyan font-semibold">74%</span>
+                    </div>
+                    <div class="h-2 rounded-full bg-white/10 overflow-hidden">
+                      <div class="h-full rounded-full bg-gradient-to-r from-purple to-cyan progress-fill" style="width: 74%"></div>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="flex justify-between text-xs mb-1.5">
+                      <span class="text-white/90 font-medium">Skill Development Pathway</span>
+                      <span class="tabular text-accentgreen font-semibold">68%</span>
+                    </div>
+                    <div class="h-2 rounded-full bg-white/10 overflow-hidden">
+                      <div class="h-full rounded-full bg-gradient-to-r from-cyan to-accentgreen progress-fill" style="width: 68%"></div>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="flex justify-between text-xs mb-1.5">
+                      <span class="text-white/90 font-medium">Peer Recognition Activity</span>
+                      <span class="tabular text-purple-light font-semibold">81%</span>
+                    </div>
+                    <div class="h-2 rounded-full bg-white/10 overflow-hidden">
+                      <div class="h-full rounded-full bg-gradient-to-r from-purple-dark to-purple-light progress-fill" style="width: 81%"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mt-5 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slatex">
+                  <span>All dashboard figures are fictional sample values.</span>
+                  <button type="button" data-nav="analytics" class="font-semibold text-cyan hover:underline">Open Live Analytics Demo →</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section A: Why Gamify HR? -->
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
+        <div class="grid lg:grid-cols-12 gap-10 items-start">
+          <div class="lg:col-span-5">
+            <span class="text-xs font-bold uppercase tracking-[0.18em] text-cyan">Section A</span>
+            <h2 class="mt-2 font-display text-3xl sm:text-4xl font-bold text-white">Why Gamify HR?</h2>
+            <p class="mt-4 text-slatex leading-relaxed">
+              Traditional HR processes — annual reviews, static compliance slides, and periodic surveys — often struggle to keep pace with hybrid, multi-generational Indian teams. Interactive learning and engagement mechanisms are designed to complement, not replace, sound HR governance.
+            </p>
+          </div>
+          <div class="lg:col-span-7 grid sm:grid-cols-2 gap-4">
+            <div class="glass rounded-2xl p-5 card-hover">
+              <div class="h-10 w-10 rounded-xl bg-purple/15 flex items-center justify-center text-purple-light mb-3"><i data-lucide="sparkles" class="w-5 h-5"></i></div>
+              <h3 class="font-display text-lg font-semibold text-white">Active Participation</h3>
+              <p class="mt-1.5 text-sm text-slatex">Shifts learning from passive slide-reading into scenario practice, clear goals, and timely feedback loops.</p>
+            </div>
+            <div class="glass rounded-2xl p-5 card-hover">
+              <div class="h-10 w-10 rounded-xl bg-cyan/15 flex items-center justify-center text-cyan mb-3"><i data-lucide="compass" class="w-5 h-5"></i></div>
+              <h3 class="font-display text-lg font-semibold text-white">Transparent Progression</h3>
+              <p class="mt-1.5 text-sm text-slatex">Helps employees visualise skill milestones and development pathways alongside manager coaching.</p>
+            </div>
+            <div class="glass rounded-2xl p-5 card-hover">
+              <div class="h-10 w-10 rounded-xl bg-accentgreen/15 flex items-center justify-center text-accentgreen mb-3"><i data-lucide="users" class="w-5 h-5"></i></div>
+              <h3 class="font-display text-lg font-semibold text-white">Meaningful Recognition</h3>
+              <p class="mt-1.5 text-sm text-slatex">Encourages collaborative peer appreciation and shared team missions rather than cutthroat rankings.</p>
+            </div>
+            <div class="glass rounded-2xl p-5 card-hover">
+              <div class="h-10 w-10 rounded-xl bg-amber-400/15 flex items-center justify-center text-amber-300 mb-3"><i data-lucide="scale" class="w-5 h-5"></i></div>
+              <h3 class="font-display text-lg font-semibold text-white">Ethical Guardrails</h3>
+              <p class="mt-1.5 text-sm text-slatex">Built around autonomy, opt-in learning, and fairness — never covert surveillance or punitive scoring.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section B: Three Pillars -->
+      <div class="border-y border-white/10 bg-navy-950/60">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
+          <div class="text-center max-w-2xl mx-auto mb-12">
+            <span class="text-xs font-bold uppercase tracking-[0.18em] text-purple-light">Section B — Core Research Outcomes</span>
+            <h2 class="mt-2 font-display text-3xl sm:text-4xl font-bold text-white">The Three Pillars</h2>
+          </div>
+          <div class="grid md:grid-cols-3 gap-6">
+            <div class="glass rounded-2xl p-6 card-hover border-t-2 border-t-cyan">
+              <span class="font-display text-4xl font-bold text-cyan/25 tabular">01</span>
+              <h3 class="mt-2 font-display text-2xl font-bold text-white">Employee Engagement</h3>
+              <p class="mt-3 text-sm text-slatex leading-relaxed">Explores how interactive feedback, autonomy, and shared goals may strengthen everyday involvement and discretionary effort without causing fatigue.</p>
+              <span class="mt-4 inline-block rounded-full bg-cyan/10 px-3 py-1 text-[11px] font-semibold text-cyan">Hypothesis H1</span>
+            </div>
+            <div class="glass rounded-2xl p-6 card-hover border-t-2 border-t-purple">
+              <span class="font-display text-4xl font-bold text-purple-light/25 tabular">02</span>
+              <h3 class="mt-2 font-display text-2xl font-bold text-white">Learning Effectiveness</h3>
+              <p class="mt-3 text-sm text-slatex leading-relaxed">Examines whether adaptive scenarios, micro-challenges, and immediate coaching feedback support stronger participation and practical skill application.</p>
+              <span class="mt-4 inline-block rounded-full bg-purple/15 px-3 py-1 text-[11px] font-semibold text-purple-light">Hypothesis H2</span>
+            </div>
+            <div class="glass rounded-2xl p-6 card-hover border-t-2 border-t-accentgreen">
+              <span class="font-display text-4xl font-bold text-accentgreen/25 tabular">03</span>
+              <h3 class="mt-2 font-display text-2xl font-bold text-white">Talent Retention</h3>
+              <p class="mt-3 text-sm text-slatex leading-relaxed">Investigates whether transparent career growth, recognition, and perceived fairness could contribute to retention intentions over time.</p>
+              <span class="mt-4 inline-block rounded-full bg-accentgreen/15 px-3 py-1 text-[11px] font-semibold text-accentgreen">Hypothesis H3 &amp; H4</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section C: How It Works -->
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <span class="text-xs font-bold uppercase tracking-[0.18em] text-cyan">Section C</span>
+          <h2 class="mt-2 font-display text-3xl font-bold text-white">How It Works</h2>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          <div class="glass-light rounded-2xl p-5 text-center card-hover">
+            <div class="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-purple/20 text-purple-light font-display font-bold">1</div>
+            <h3 class="font-display font-semibold text-white">Discover</h3>
+            <p class="mt-1 text-xs text-slatex">Identify skill goals &amp; workplace priorities.</p>
+          </div>
+          <div class="glass-light rounded-2xl p-5 text-center card-hover">
+            <div class="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-cyan/20 text-cyan font-display font-bold">2</div>
+            <h3 class="font-display font-semibold text-white">Participate</h3>
+            <p class="mt-1 text-xs text-slatex">Engage in voluntary, role-relevant missions.</p>
+          </div>
+          <div class="glass-light rounded-2xl p-5 text-center card-hover">
+            <div class="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-accentgreen/20 text-accentgreen font-display font-bold">3</div>
+            <h3 class="font-display font-semibold text-white">Learn</h3>
+            <p class="mt-1 text-xs text-slatex">Receive transparent feedback &amp; guidance.</p>
+          </div>
+          <div class="glass-light rounded-2xl p-5 text-center card-hover">
+            <div class="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-amber-400/20 text-amber-300 font-display font-bold">4</div>
+            <h3 class="font-display font-semibold text-white">Improve</h3>
+            <p class="mt-1 text-xs text-slatex">Practice strengths &amp; address blind spots.</p>
+          </div>
+          <div class="glass-light rounded-2xl p-5 text-center card-hover sm:col-span-2 lg:col-span-1">
+            <div class="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-purple/20 text-white font-display font-bold">5</div>
+            <h3 class="font-display font-semibold text-white">Measure</h3>
+            <p class="mt-1 text-xs text-slatex">Evaluate aggregated trends ethically.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section D: Gamification Mechanics + Section E: Featured HR Tech -->
+      <div class="border-t border-white/10 bg-navy-950/40 py-16">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-16">
+          <div>
+            <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-[0.18em] text-purple-light">Section D</span>
+                <h2 class="mt-1 font-display text-3xl font-bold text-white">Gamification Mechanics</h2>
+              </div>
+              <button type="button" data-nav="gamification" class="text-sm font-semibold text-cyan hover:underline">Explore Behavioural Science →</button>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
+              <div class="glass rounded-xl p-4 text-center card-hover"><i data-lucide="coins" class="w-6 h-6 mx-auto text-amber-300 mb-2"></i><span class="text-xs font-semibold text-white">Points</span></div>
+              <div class="glass rounded-xl p-4 text-center card-hover"><i data-lucide="award" class="w-6 h-6 mx-auto text-cyan mb-2"></i><span class="text-xs font-semibold text-white">Badges</span></div>
+              <div class="glass rounded-xl p-4 text-center card-hover"><i data-lucide="trending-up" class="w-6 h-6 mx-auto text-purple-light mb-2"></i><span class="text-xs font-semibold text-white">Levels</span></div>
+              <div class="glass rounded-xl p-4 text-center card-hover"><i data-lucide="flag" class="w-6 h-6 mx-auto text-accentgreen mb-2"></i><span class="text-xs font-semibold text-white">Challenges</span></div>
+              <div class="glass rounded-xl p-4 text-center card-hover"><i data-lucide="sliders" class="w-6 h-6 mx-auto text-cyan mb-2"></i><span class="text-xs font-semibold text-white">Progress Bars</span></div>
+              <div class="glass rounded-xl p-4 text-center card-hover"><i data-lucide="users-round" class="w-6 h-6 mx-auto text-purple-light mb-2"></i><span class="text-xs font-semibold text-white">Team Missions</span></div>
+              <div class="glass rounded-xl p-4 text-center card-hover col-span-2 sm:col-span-1"><i data-lucide="message-square-heart" class="w-6 h-6 mx-auto text-accentgreen mb-2"></i><span class="text-xs font-semibold text-white">Feedback</span></div>
+            </div>
+          </div>
+
+          <div>
+            <span class="text-xs font-bold uppercase tracking-[0.18em] text-cyan">Section E</span>
+            <h2 class="mt-1 font-display text-3xl font-bold text-white mb-6">Featured HR Technology Ecosystem</h2>
+            <div class="flex flex-wrap gap-3">
+              <span class="glass rounded-xl px-5 py-3 text-sm font-semibold text-white flex items-center gap-2"><i data-lucide="cpu" class="w-4 h-4 text-purple-light"></i> Artificial Intelligence</span>
+              <span class="glass rounded-xl px-5 py-3 text-sm font-semibold text-white flex items-center gap-2"><i data-lucide="layers" class="w-4 h-4 text-cyan"></i> SAP SuccessFactors</span>
+              <span class="glass rounded-xl px-5 py-3 text-sm font-semibold text-white flex items-center gap-2"><i data-lucide="database" class="w-4 h-4 text-accentgreen"></i> Modern HRIS</span>
+              <span class="glass rounded-xl px-5 py-3 text-sm font-semibold text-white flex items-center gap-2"><i data-lucide="bar-chart-3" class="w-4 h-4 text-amber-300"></i> People Analytics</span>
+              <span class="glass rounded-xl px-5 py-3 text-sm font-semibold text-white flex items-center gap-2"><i data-lucide="calendar-range" class="w-4 h-4 text-cyan"></i> Workforce Planning</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section F: Research Question Banner -->
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
+        <div class="rounded-3xl bg-gradient-to-br from-purple/20 via-navy-800 to-cyan/15 border border-purple/40 p-8 sm:p-12 text-center shadow-2xl">
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-cyan">Section F — Central Research Question</span>
+          <blockquote class="mt-4 font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-white max-w-4xl mx-auto leading-snug">
+            “Can AI-powered gamification improve employee engagement, learning effectiveness and talent retention in Indian organisations?”
+          </blockquote>
+          <p class="mt-4 text-sm text-slatex max-w-2xl mx-auto">
+            This platform investigates this question transparently — separating proposed research hypotheses from established empirical findings.
+          </p>
+          <div class="mt-7 flex flex-wrap justify-center gap-3">
+            <button type="button" data-nav="research" class="rounded-xl bg-white px-5 py-2.5 text-sm font-bold text-navy-950 hover:bg-softwhite transition">Read Research Hub</button>
+            <button type="button" data-nav="lab" class="rounded-xl border border-cyan/50 bg-cyan/10 px-5 py-2.5 text-sm font-semibold text-cyan hover:bg-cyan/20 transition">Try Productivity Quest</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: ABOUT ==================== -->
+    <section id="view-about" class="page-view">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 space-y-12">
+        <div class="max-w-3xl">
+          <span class="text-xs font-bold uppercase tracking-[0.18em] text-cyan">About GAMIFYHR INDIA</span>
+          <h1 class="mt-2 font-display text-4xl sm:text-5xl font-bold text-white">Bridging Behavioural Science, HR Tech &amp; Ethical Research</h1>
+          <p class="mt-4 text-slatex text-lg leading-relaxed">
+            GAMIFYHR INDIA is an enterprise-grade HR technology concept and research showcase designed to explore how structured interactivity and responsible analytics can support modern Indian workplaces.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="glass rounded-2xl p-6">
+            <i data-lucide="target" class="w-7 h-7 text-cyan mb-3"></i>
+            <h2 class="font-display text-xl font-bold text-white">Our Mission</h2>
+            <p class="mt-2 text-sm text-slatex leading-relaxed">To make learning, workplace simulation, and engagement measurement more human-centred, transparent, and evidence-oriented — never gimmicky or punitive.</p>
+          </div>
+          <div class="glass rounded-2xl p-6">
+            <i data-lucide="brain" class="w-7 h-7 text-purple-light mb-3"></i>
+            <h2 class="font-display text-xl font-bold text-white">Behavioural Foundation</h2>
+            <p class="mt-2 text-sm text-slatex leading-relaxed">Grounded in established psychology frameworks such as Self-Determination Theory (autonomy, competence, relatedness) and Goal-Setting Theory rather than shallow point-collecting.</p>
+          </div>
+          <div class="glass rounded-2xl p-6">
+            <i data-lucide="shield" class="w-7 h-7 text-accentgreen mb-3"></i>
+            <h2 class="font-display text-xl font-bold text-white">Trust &amp; Transparency</h2>
+            <p class="mt-2 text-sm text-slatex leading-relaxed">We never fabricate retention percentages, claim unvalidated AI scoring, or use simulation data to monitor employees or drive employment decisions.</p>
+          </div>
+        </div>
+
+        <div class="glass rounded-2xl p-6 sm:p-8 border border-white/10">
+          <h2 class="font-display text-2xl font-bold text-white mb-4">Design Principles for Enterprise HR Readiness</h2>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="rounded-xl bg-navy-900/70 p-4 border border-white/5"><div class="text-cyan font-bold text-sm">Voluntary Participation</div><p class="mt-1 text-xs text-slatex">Learning simulations work best as opt-in coaching tools, not mandatory surveillance.</p></div>
+            <div class="rounded-xl bg-navy-900/70 p-4 border border-white/5"><div class="text-purple-light font-bold text-sm">Aggregated Privacy</div><p class="mt-1 text-xs text-slatex">People analytics views should anonymise cohorts and avoid individual punitive rankings.</p></div>
+            <div class="rounded-xl bg-navy-900/70 p-4 border border-white/5"><div class="text-accentgreen font-bold text-sm">Indian Context</div><p class="mt-1 text-xs text-slatex">Designed around cross-functional teams, IT/consulting project cycles, and campus-to-corporate upskilling.</p></div>
+            <div class="rounded-xl bg-navy-900/70 p-4 border border-white/5"><div class="text-amber-300 font-bold text-sm">Scientific Honesty</div><p class="mt-1 text-xs text-slatex">Clear separation between illustrative demos, proposed hypotheses, and validated evidence.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: GAMIFICATION IN HR ==================== -->
+    <section id="view-gamification" class="page-view">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 space-y-12">
+        <div class="max-w-3xl">
+          <span class="text-xs font-bold uppercase tracking-[0.18em] text-purple-light">Behavioural Science &amp; Design</span>
+          <h1 class="mt-2 font-display text-4xl sm:text-5xl font-bold text-white">Gamification in Human Resource Management</h1>
+          <p class="mt-4 text-slatex leading-relaxed">
+            Applying game-design elements (clear objectives, progression, timely feedback, and collaborative missions) to non-game workplace contexts such as onboarding, learning, and team recognition.
+          </p>
+        </div>
+
+        <!-- Interactive Mechanic Explorer -->
+        <div class="glass rounded-2xl p-6 sm:p-8">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+            <h2 class="font-display text-2xl font-bold text-white">Interactive Mechanic Explorer</h2>
+            <span class="text-xs text-slatex">Select a mechanic to inspect psychology, HR use case &amp; ethics</span>
+          </div>
+          <div id="mechanic-tabs" class="flex flex-wrap gap-2 mb-6"></div>
+          <div id="mechanic-detail" class="rounded-2xl bg-navy-900/80 border border-white/10 p-6"></div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6">
+          <div class="glass rounded-2xl p-6">
+            <h3 class="font-display text-xl font-bold text-white mb-3 flex items-center gap-2"><i data-lucide="globe" class="w-5 h-5 text-cyan"></i> Why Indian Organisations May Adopt It</h3>
+            <ul class="space-y-2.5 text-sm text-slatex list-disc pl-5">
+              <li>Large early-career workforces in IT, consulting, BFSI, and GCCs who appreciate interactive learning pathways.</li>
+              <li>Hybrid and multi-city teams needing structured collaboration rituals and peer visibility.</li>
+              <li>Continuous reskilling demand around cloud, analytics, communication, and leadership capabilities.</li>
+              <li>Opportunity to complement formal LMS platforms (such as SAP SuccessFactors) with micro-scenarios.</li>
+            </ul>
+          </div>
+          <div class="glass rounded-2xl p-6 border border-rose-500/20">
+            <h3 class="font-display text-xl font-bold text-white mb-3 flex items-center gap-2"><i data-lucide="alert-triangle" class="w-5 h-5 text-amber-300"></i> Ethical Limitations &amp; Risks</h3>
+            <ul class="space-y-2.5 text-sm text-slatex list-disc pl-5">
+              <li><strong class="text-white">Novelty Decay:</strong> Badges and points lose effectiveness quickly if disconnected from genuine skill value.</li>
+              <li><strong class="text-white">Over-justification:</strong> Extrinsic rewards can undermine intrinsic motivation if poorly calibrated.</li>
+              <li><strong class="text-white">Hyper-Competition:</strong> Public leaderboards may create stress or discourage collaboration in teams.</li>
+              <li><strong class="text-white">Surveillance Risk:</strong> Gamified tracking must never become covert performance policing or unfair evaluation.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: PRODUCTIVITY LAB ==================== -->
+    <section id="view-lab" class="page-view">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-12 space-y-8">
+        <!-- Header & Mandatory Simulation Disclaimer -->
+        <div class="flex flex-wrap items-start justify-between gap-4">
+          <div>
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-purple/20 border border-purple/40 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-purple-light">
+              <i data-lucide="gamepad-2" class="w-3.5 h-3.5"></i> Central Interactive Feature
+            </span>
+            <h1 class="mt-2 font-display text-3xl sm:text-5xl font-bold text-white">PRODUCTIVITY QUEST</h1>
+            <p class="mt-1 text-slatex text-sm sm:text-base">A Workplace Productivity &amp; Behavioural Skills Simulator (5 Levels · 100 Points)</p>
+          </div>
+          <div id="quest-hud" class="hidden glass rounded-xl px-4 py-3 flex items-center gap-5">
+            <div>
+              <span class="block text-[10px] uppercase tracking-wider text-slatex">Score</span>
+              <span id="hud-score" class="font-display text-2xl font-bold text-cyan tabular">0</span><span class="text-xs text-slatex">/100</span>
+            </div>
+            <div>
+              <span class="block text-[10px] uppercase tracking-wider text-slatex">Level</span>
+              <span id="hud-level" class="font-display text-2xl font-bold text-white tabular">1</span><span class="text-xs text-slatex">/5</span>
+            </div>
+            <div id="hud-timer-box" class="hidden border-l border-white/15 pl-4">
+              <span class="block text-[10px] uppercase tracking-wider text-amber-300">Timer</span>
+              <span id="hud-timer" class="font-display text-2xl font-bold text-amber-300 tabular">01:30</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-xl border border-amber-400/35 bg-amber-400/10 px-4 py-3 text-xs sm:text-sm text-amber-100 flex items-start gap-2.5">
+          <i data-lucide="info" class="w-4 h-4 text-amber-300 shrink-0 mt-0.5"></i>
+          <span><strong>Simulation Notice:</strong> Productivity Quest uses <strong>transparent, deterministic rule-based scoring</strong> for self-assessment and learning only. It is <strong>not</strong> an AI assessment, a scientifically validated productivity test, or an employee monitoring system.</span>
+        </div>
+
+        <!-- Level Progress Tracker -->
+        <div id="quest-progress-bar" class="hidden glass rounded-2xl p-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slatex mb-2">
+            <span id="progress-label">Level 1 of 5 — Task Prioritisation</span>
+            <span id="progress-pct" class="tabular font-semibold text-cyan">20%</span>
+          </div>
+          <div class="h-2 rounded-full bg-white/10 overflow-hidden">
+            <div id="progress-fill" class="h-full rounded-full bg-gradient-to-r from-purple via-cyan to-accentgreen progress-fill" style="width: 20%"></div>
+          </div>
+          <div id="badge-strip" class="mt-3 flex flex-wrap gap-2"></div>
+        </div>
+
+        <!-- Dynamic Game Container -->
+        <div id="quest-stage" class="glass rounded-3xl p-6 sm:p-8 shadow-2xl border border-white/15"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: AI & PEOPLE ANALYTICS ==================== -->
+    <section id="view-analytics" class="page-view">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 space-y-12">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div class="max-w-3xl">
+            <span class="text-xs font-bold uppercase tracking-[0.18em] text-cyan">Interactive Showcase</span>
+            <h1 class="mt-2 font-display text-3xl sm:text-5xl font-bold text-white">AI in HR &amp; People Analytics</h1>
+            <p class="mt-2 text-slatex">Explore conceptual AI workflows and interact with a synthetic demonstration dashboard.</p>
+          </div>
+          <span class="rounded-full bg-amber-400/15 border border-amber-400/40 px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-amber-300">
+            Fictional Demonstration Data Only
+          </span>
+        </div>
+
+        <!-- AI-Powered HR Educational Section -->
+        <div class="glass rounded-2xl p-6 sm:p-8">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+            <h2 class="font-display text-2xl font-bold text-white">How AI Could Support HR (Educational Concepts)</h2>
+            <span class="text-xs text-slatex">Simulated concepts — no live AI model runs in this browser demo</span>
+          </div>
+          <div id="ai-tabs" class="flex flex-wrap gap-2 mb-6"></div>
+          <div id="ai-detail" class="rounded-2xl bg-navy-900/80 border border-white/10 p-6"></div>
+        </div>
+
+        <!-- People Analytics Dashboard -->
+        <div class="space-y-6">
+          <div class="glass rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h2 class="font-display text-2xl font-bold text-white">People Analytics Demonstration Dashboard</h2>
+              <p class="text-xs text-slatex mt-0.5">Filter by department and time period to inspect synthetic cohort trends.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-3">
+              <label class="text-xs text-slatex flex flex-col gap-1">
+                <span>Department</span>
+                <select id="filter-dept" class="rounded-lg bg-navy-900 border border-white/15 px-3 py-2 text-sm text-white focus:border-cyan focus:outline-none">
+                  <option value="All">All Departments</option>
+                  <option value="Engineering">Engineering</option>
+                  <option value="Consulting">Consulting</option>
+                  <option value="Sales">Sales &amp; Growth</option>
+                  <option value="HR">Human Resources</option>
+                  <option value="Operations">Operations</option>
+                </select>
+              </label>
+              <label class="text-xs text-slatex flex flex-col gap-1">
+                <span>Time Period</span>
+                <select id="filter-period" class="rounded-lg bg-navy-900 border border-white/15 px-3 py-2 text-sm text-white focus:border-cyan focus:outline-none">
+                  <option value="FY2026">Full Year 2026</option>
+                  <option value="Q1">Q1 2026</option>
+                  <option value="Q2">Q2 2026</option>
+                  <option value="Q3">Q3 2026</option>
+                  <option value="Q4">Q4 2026</option>
+                </select>
+              </label>
+            </div>
+          </div>
+
+          <!-- KPI Cards -->
+          <div id="analytics-kpis" class="grid grid-cols-2 lg:grid-cols-6 gap-3"></div>
+
+          <!-- Charts -->
+          <div class="grid lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-7 glass rounded-2xl p-5">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="font-display text-base font-bold text-white">Training &amp; Challenge Participation (%)</h3>
+                <span class="text-[10px] uppercase tracking-wider text-amber-300">Demo Data</span>
+              </div>
+              <div class="relative h-72"><canvas id="chart-bar"></canvas></div>
+            </div>
+            <div class="lg:col-span-5 glass rounded-2xl p-5">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="font-display text-base font-bold text-white">Skill Development Mix</h3>
+                <span class="text-[10px] uppercase tracking-wider text-amber-300">Demo Data</span>
+              </div>
+              <div class="relative h-72"><canvas id="chart-doughnut"></canvas></div>
+            </div>
+            <div class="lg:col-span-12 glass rounded-2xl p-5">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="font-display text-base font-bold text-white">Engagement Survey Index &amp; Avg Learning Hours Trend</h3>
+                <span class="text-[10px] uppercase tracking-wider text-amber-300">Fictional Cohort</span>
+              </div>
+              <div class="relative h-72"><canvas id="chart-line"></canvas></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: RESEARCH HUB ==================== -->
+    <section id="view-research" class="page-view">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-12 space-y-10">
+        <div class="rounded-3xl bg-gradient-to-r from-navy-800 via-purple/15 to-navy-800 border border-purple/30 p-8">
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-cyan">Research Hub</span>
+          <h1 class="mt-2 font-display text-3xl sm:text-4xl font-bold text-white">AI-POWERED GAMIFICATION IN INDIAN ORGANISATIONS</h1>
+          <p class="mt-4 text-lg text-white/95 font-medium">
+            Research Question: “Can AI-powered gamification improve employee engagement, learning effectiveness and talent retention in Indian organisations?”
+          </p>
+          <p class="mt-2 text-xs text-amber-300">Note: Hypotheses listed below are proposed propositions for investigation — not established empirical findings.</p>
+        </div>
+
+        <!-- Conceptual Framework Visual -->
+        <div class="glass rounded-2xl p-6 sm:p-8">
+          <h2 class="font-display text-2xl font-bold text-white mb-6 text-center">D. Conceptual Framework</h2>
+          <div class="max-w-2xl mx-auto flex flex-col items-center gap-3 text-center">
+            <div class="w-full rounded-xl bg-gradient-to-r from-purple/25 to-cyan/20 border border-purple/40 px-5 py-4 font-display font-bold text-white">
+              AI Personalisation + Gamification Mechanics
+              <span class="block text-xs font-sans font-normal text-slatex mt-1">Adaptive goals, relevant scenarios, recognition &amp; timely feedback</span>
+            </div>
+            <i data-lucide="arrow-down" class="w-5 h-5 text-cyan"></i>
+            <div class="w-full rounded-xl bg-navy-900 border border-cyan/35 px-5 py-4 font-display font-bold text-cyan">
+              Employee Motivation &amp; Participation
+              <span class="block text-xs font-sans font-normal text-slatex mt-1">Moderated by perceived fairness, autonomy &amp; leadership support</span>
+            </div>
+            <i data-lucide="arrow-down" class="w-5 h-5 text-cyan"></i>
+            <div class="w-full rounded-xl bg-navy-900 border border-accentgreen/35 px-5 py-4 font-display font-bold text-accentgreen">
+              Engagement + Learning Effectiveness
+              <span class="block text-xs font-sans font-normal text-slatex mt-1">Active involvement, practical skill transfer &amp; completion</span>
+            </div>
+            <i data-lucide="arrow-down" class="w-5 h-5 text-accentgreen"></i>
+            <div class="w-full rounded-xl bg-gradient-to-r from-accentgreen/20 to-purple/20 border border-accentgreen/40 px-5 py-4 font-display font-bold text-white">
+              Potential Contribution to Talent Retention
+              <span class="block text-xs font-sans font-normal text-slatex mt-1">Subject to compensation, culture, manager quality &amp; broader factors</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6">
+          <div class="glass rounded-2xl p-6">
+            <h2 class="font-display text-xl font-bold text-white mb-3">A. Research Objectives</h2>
+            <ul class="space-y-2 text-sm text-slatex list-disc pl-5">
+              <li>Examine how gamification mechanics are applied in Indian HR contexts.</li>
+              <li>Explore how AI personalisation may adapt learning and feedback loops.</li>
+              <li>Evaluate theoretical linkages to engagement, learning, and retention intentions.</li>
+              <li>Identify ethical risks, fairness concerns, and measurement challenges.</li>
+            </ul>
+          </div>
+          <div class="glass rounded-2xl p-6">
+            <h2 class="font-display text-xl font-bold text-white mb-3">B. Sub-Research Questions</h2>
+            <ul class="space-y-2 text-sm text-slatex list-disc pl-5">
+              <li>Which game mechanics sustain meaningful participation beyond initial novelty?</li>
+              <li>How do perceptions of autonomy and fairness alter employee reactions?</li>
+              <li>What role should HR analytics play without encouraging covert monitoring?</li>
+              <li>How do contextual factors in Indian enterprises influence adoption?</li>
+            </ul>
+          </div>
+          <div class="glass rounded-2xl p-6">
+            <h2 class="font-display text-xl font-bold text-white mb-3">C. Literature Review Synthesis</h2>
+            <p class="text-sm text-slatex leading-relaxed">
+              Academic work grounded in Self-Determination Theory (Deci &amp; Ryan) indicates that feedback, autonomy, and competence drive sustained motivation, whereas controlling rewards can weaken it. Gamification research in HR notes promising early engagement gains in onboarding and training, though rigorous longitudinal retention studies in Indian organisations remain limited.
+            </p>
+          </div>
+          <div class="glass rounded-2xl p-6">
+            <h2 class="font-display text-xl font-bold text-white mb-3">E. Proposed Hypotheses</h2>
+            <ul class="space-y-2.5 text-sm text-slatex">
+              <li><span class="font-bold text-cyan">H1:</span> Gamified HR interventions may positively influence employee engagement.</li>
+              <li><span class="font-bold text-purple-light">H2:</span> Personalised gamified learning may improve learning participation and knowledge retention.</li>
+              <li><span class="font-bold text-accentgreen">H3:</span> Employee recognition and meaningful progression may contribute to retention intentions.</li>
+              <li><span class="font-bold text-amber-300">H4:</span> Perceived fairness and employee autonomy may influence the effectiveness of gamified HR practices.</li>
+            </ul>
+          </div>
+          <div class="glass rounded-2xl p-6">
+            <h2 class="font-display text-xl font-bold text-white mb-3">F. Suggested Methodology</h2>
+            <p class="text-sm text-slatex leading-relaxed">
+              Mixed-methods research design combining structured employee surveys (Likert scales measuring autonomy, engagement, perceived fairness, and learning transfer), semi-structured HR leader interviews, and voluntary pre/post simulation pilots with anonymised cohort aggregation.
+            </p>
+          </div>
+          <div class="glass rounded-2xl p-6">
+            <h2 class="font-display text-xl font-bold text-white mb-3">G. Expected Organisational Implications</h2>
+            <p class="text-sm text-slatex leading-relaxed">
+              Insights may guide HR technology leaders on designing voluntary, skill-focused learning ecosystems, integrating feedback loops with existing HRIS platforms, and balancing recognition with psychological safety.
+            </p>
+          </div>
+          <div class="glass rounded-2xl p-6">
+            <h2 class="font-display text-xl font-bold text-white mb-3">H. Limitations</h2>
+            <p class="text-sm text-slatex leading-relaxed">
+              This interactive web platform presents conceptual models and synthetic data — it does not report primary empirical survey findings. Self-reported engagement and simulation scores cannot isolate retention effects from pay, leadership, or market mobility.
+            </p>
+          </div>
+          <div class="glass rounded-2xl p-6">
+            <h2 class="font-display text-xl font-bold text-white mb-3">I. Foundational References</h2>
+            <ul class="space-y-2 text-xs text-slatex">
+              <li>• Deci, E. L., &amp; Ryan, R. M. (2000). <em>The “what” and “why” of goal pursuits: Human needs and the self-determination of behavior.</em> Psychological Inquiry.</li>
+              <li>• Deterding, S., Dixon, D., Khaled, R., &amp; Nacke, L. (2011). <em>From game design elements to gamefulness: Defining “gamification”.</em> MindTrek.</li>
+              <li>• Locke, E. A., &amp; Latham, G. P. (2002). <em>Building a practically useful theory of goal setting and task motivation.</em> American Psychologist.</li>
+              <li>• Sailer, M., &amp; Homner, L. (2020). <em>The gamification of learning: A meta-analysis.</em> Educational Psychology Review.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: BLOG ==================== -->
+    <section id="view-blog" class="page-view">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 space-y-8">
+        <div id="blog-index">
+          <div class="max-w-3xl mb-8">
+            <span class="text-xs font-bold uppercase tracking-[0.18em] text-cyan">Insights &amp; Articles</span>
+            <h1 class="mt-2 font-display text-4xl font-bold text-white">GAMIFYHR Knowledge Blog</h1>
+            <p class="mt-2 text-slatex">Thoughtful, evidence-oriented essays on HR technology, gamification, people analytics, and Indian workplace practices.</p>
+          </div>
+          <div id="blog-filters" class="flex flex-wrap gap-2 mb-8"></div>
+          <div id="blog-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </div>
+
+        <article id="blog-reader" class="hidden max-w-4xl mx-auto">
+          <button type="button" id="blog-back-btn" class="mb-6 inline-flex items-center gap-2 text-sm font-semibold text-cyan hover:underline">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i> Back to All Articles
+          </button>
+          <div id="blog-reader-content" class="glass rounded-3xl p-6 sm:p-10 space-y-5"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: CONTACT ==================== -->
+    <section id="view-contact" class="page-view">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-12">
+        <div class="grid lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-5 space-y-6">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-[0.18em] text-cyan">Connect With Us</span>
+              <h1 class="mt-2 font-display text-4xl font-bold text-white">Collaborate or Request a Walkthrough</h1>
+              <p class="mt-3 text-slatex text-sm leading-relaxed">
+                Interested in HR research collaboration, enterprise learning pilots, or a demonstration of Productivity Quest? Send an inquiry below.
+              </p>
+            </div>
+            <div class="glass rounded-2xl p-6 space-y-4">
+              <h2 class="font-display text-lg font-bold text-white">Newsletter Subscription</h2>
+              <p class="text-xs text-slatex">Receive periodic notes on ethical gamification and Indian HR technology research. Demo form — stored only in memory during your session.</p>
+              <form id="newsletter-form" class="space-y-3" novalidate>
+                <input type="email" id="nl-email" placeholder="you@organisation.com" required class="w-full rounded-xl bg-navy-900 border border-white/15 px-3.5 py-2.5 text-sm text-white placeholder-slatex/70 focus:border-cyan focus:outline-none" />
+                <label class="flex items-start gap-2 text-xs text-slatex cursor-pointer">
+                  <input type="checkbox" id="nl-consent" required class="mt-0.5 accent-cyan" />
+                  <span>I consent to receiving demo research updates. No real employee performance data is collected.</span>
+                </label>
+                <button type="submit" class="w-full rounded-xl bg-cyan/15 border border-cyan/40 px-4 py-2.5 text-sm font-semibold text-cyan hover:bg-cyan/25 transition">Subscribe</button>
+              </form>
+              <p id="nl-status" class="hidden text-xs text-accentgreen font-medium"></p>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 glass rounded-3xl p-6 sm:p-8">
+            <h2 class="font-display text-2xl font-bold text-white mb-5">Inquiry Form</h2>
+            <form id="contact-form" class="space-y-4" novalidate>
+              <div class="grid sm:grid-cols-2 gap-4">
+                <label class="block text-xs text-slatex">Full Name *
+                  <input type="text" id="cf-name" required class="mt-1 w-full rounded-xl bg-navy-900 border border-white/15 px-3.5 py-2.5 text-sm text-white focus:border-cyan focus:outline-none" />
+                </label>
+                <label class="block text-xs text-slatex">Work Email *
+                  <input type="email" id="cf-email" required class="mt-1 w-full rounded-xl bg-navy-900 border border-white/15 px-3.5 py-2.5 text-sm text-white focus:border-cyan focus:outline-none" />
+                </label>
+                <label class="block text-xs text-slatex">Organisation
+                  <input type="text" id="cf-org" class="mt-1 w-full rounded-xl bg-navy-900 border border-white/15 px-3.5 py-2.5 text-sm text-white focus:border-cyan focus:outline-none" />
+                </label>
+                <label class="block text-xs text-slatex">Role
+                  <input type="text" id="cf-role" placeholder="e.g., HR Leader, Researcher" class="mt-1 w-full rounded-xl bg-navy-900 border border-white/15 px-3.5 py-2.5 text-sm text-white focus:border-cyan focus:outline-none" />
+                </label>
+              </div>
+              <label class="block text-xs text-slatex">Interest Area
+                <select id="cf-interest" class="mt-1 w-full rounded-xl bg-navy-900 border border-white/15 px-3.5 py-2.5 text-sm text-white focus:border-cyan focus:outline-none">
+                  <option>Research Collaboration</option>
+                  <option>Productivity Quest Demo</option>
+                  <option>People Analytics Workshop</option>
+                  <option>Gamified Learning Design</option>
+                  <option>General Inquiry</option>
+                </select>
+              </label>
+              <label class="block text-xs text-slatex">Message *
+                <textarea id="cf-message" rows="4" required class="mt-1 w-full rounded-xl bg-navy-900 border border-white/15 px-3.5 py-2.5 text-sm text-white focus:border-cyan focus:outline-none" placeholder="Share how we can collaborate..."></textarea>
+              </label>
+              <label class="flex items-start gap-2.5 text-xs text-slatex cursor-pointer">
+                <input type="checkbox" id="cf-consent" required class="mt-0.5 accent-cyan" />
+                <span><strong>Privacy &amp; Consent:</strong> I understand this public prototype does not transmit data to an external backend or collect real employee performance records.</span>
+              </label>
+              <button type="submit" class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-purple to-cyan px-6 py-3 text-sm font-bold text-navy-950 shadow-lg hover:opacity-95 transition">
+                <i data-lucide="send" class="w-4 h-4"></i> Submit Inquiry (Demo)
+              </button>
+              <p id="cf-status" class="hidden rounded-xl border border-accentgreen/40 bg-accentgreen/10 p-3 text-xs text-accentgreen"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/10 bg-navy-950 mt-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div>
+          <span class="font-display text-lg font-bold text-white">GAMIFYHR <span class="text-cyan">INDIA</span></span>
+          <p class="text-xs text-slatex mt-1 max-w-md">Transforming Human Potential into Measurable Progress. Interactive research prototype using synthetic demonstration data only.</p>
+        </div>
+        <div class="flex flex-wrap gap-4 text-xs text-slatex">
+          <button type="button" data-nav="home" class="hover:text-cyan">Home</button>
+          <button type="button" data-nav="lab" class="hover:text-cyan">Productivity Lab</button>
+          <button type="button" data-nav="analytics" class="hover:text-cyan">People Analytics</button>
+          <button type="button" data-nav="research" class="hover:text-cyan">Research Hub</button>
+          <button type="button" data-nav="blog" class="hover:text-cyan">Blog</button>
+          <button type="button" data-nav="contact" class="hover:text-cyan">Contact</button>
+        </div>
+      </div>
+      <div class="mt-6 pt-5 border-t border-white/5 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slatex/80">
+        <span>© 2026 GAMIFYHR INDIA Prototype · No real employee data collected</span>
+        <span>Rule-based simulation &amp; fictional demonstration metrics</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* ================= UTILITIES & NAVIGATION ================= */
+    const qs = (s, p = document) => p.querySelector(s);
+    const qsa = (s, p = document) => Array.from(p.querySelectorAll(s));
+    let currentView = 'home';
+
+    function showToast(msg) {
+      const t = qs('#toast');
+      qs('#toast-msg').textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(showToast._tid);
+      showToast._tid = setTimeout(() => t.classList.add('hidden'), 3600);
+    }
+
+    function navigate(view) {
+      if (!qs(`#view-${view}`)) return;
+      currentView = view;
+      qsa('.page-view').forEach(el => el.classList.remove('active'));
+      qs(`#view-${view}`).classList.add('active');
+      qsa('.nav-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.nav === view));
+      qs('#mobile-menu').classList.add('hidden');
+      qs('#mobile-menu-btn').setAttribute('aria-expanded', 'false');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      if (view === 'analytics') {
+        setTimeout(renderAnalyticsCharts, 60);
+      } else if (view === 'lab' && questState.phase === 'results') {
+        setTimeout(renderRadarChart, 60);
+      } else if (view !== 'lab') {
+        stopLevelTimer();
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    qsa('[data-nav]').forEach(btn => btn.addEventListener('click', () => navigate(btn.dataset.nav)));
+    qs('#mobile-menu-btn').addEventListener('click', () => {
+      const m = qs('#mobile-menu');
+      const hidden = m.classList.toggle('hidden');
+      qs('#mobile-menu-btn').setAttribute('aria-expanded', String(!hidden));
+    });
+
+    /* Animated Counters on Hero */
+    function runCounters() {
+      qsa('.counter').forEach(el => {
+        const target = parseInt(el.dataset.target, 10) || 0;
+        let cur = 0;
+        const step = Math.max(1, Math.ceil(target / 30));
+        const iv = setInterval(() => {
+          cur = Math.min(target, cur + step);
+          el.textContent = cur;
+          if (cur >= target) clearInterval(iv);
+        }, 28);
+      });
+    }
+
+    /* ================= GAMIFICATION MECHANICS EXPLORER ================= */
+    const mechanicsData = [
+      { id: 'points', name: 'Points & XP', driver: 'Immediate Feedback', use: 'Track completion of voluntary learning modules and peer mentoring moments.', ethic: 'Keep points tied to genuine learning value; avoid inflating points for routine attendance.' },
+      { id: 'badges', name: 'Achievement Badges', driver: 'Competence Recognition', use: 'Recognise cross-functional milestones like completing a privacy or leadership scenario.', ethic: 'Avoid badge clutter or awarding badges for overtime hours.' },
+      { id: 'levels', name: 'Progression Levels', driver: 'Mastery & Goal Setting', use: 'Structure onboarding and skill pathways from foundational to advanced.', ethic: 'Ensure progression reflects practice, not tenure bias.' },
+      { id: 'challenges', name: 'Micro-Challenges', driver: 'Curiosity & Focus', use: 'Short workplace scenarios that apply theoretical concepts to realistic trade-offs.', ethic: 'Keep difficulty balanced so tasks build confidence without causing stress.' },
+      { id: 'missions', name: 'Team Missions', driver: 'Relatedness & Belonging', use: 'Collaborative goals where departments solve a problem or share knowledge together.', ethic: 'Promote cooperative wins over zero-sum individual rankings.' },
+      { id: 'feedback', name: 'Feedback Loops', driver: 'Self-Regulation', use: 'Instant explanations explaining why one option aligns better with workplace reasoning.', ethic: 'Frame feedback constructively for coaching — never punitive labelling.' }
+    ];
+    let activeMechanic = mechanicsData[0].id;
+
+    function renderMechanics() {
+      const tabs = qs('#mechanic-tabs');
+      tabs.innerHTML = mechanicsData.map(m =>
+        `<button type="button" data-mech="${m.id}" class="rounded-lg px-3.5 py-2 text-xs font-semibold transition border ${m.id === activeMechanic ? 'bg-purple text-white border-purple' : 'bg-white/5 text-slatex border-white/10 hover:text-white'}">${m.name}</button>`
+      ).join('');
+      const cur = mechanicsData.find(m => m.id === activeMechanic);
+      qs('#mechanic-detail').innerHTML = `
+        <div class="grid md:grid-cols-3 gap-5">
+          <div><span class="text-[11px] uppercase tracking-wider text-cyan font-bold">Psychological Driver</span><p class="mt-1.5 text-sm text-white font-semibold">${cur.driver}</p></div>
+          <div><span class="text-[11px] uppercase tracking-wider text-purple-light font-bold">HR Use Case</span><p class="mt-1.5 text-sm text-slatex leading-relaxed">${cur.use}</p></div>
+          <div><span class="text-[11px] uppercase tracking-wider text-accentgreen font-bold">Ethical Guardrail</span><p class="mt-1.5 text-sm text-slatex leading-relaxed">${cur.ethic}</p></div>
+        </div>`;
+      qsa('[data-mech]').forEach(b => b.addEventListener('click', () => { activeMechanic = b.dataset.mech; renderMechanics(); }));
+    }
+
+    /* ================= AI IN HR TABS ================= */
+    const aiModules = [
+      {
+        id: 'recruitment', title: 'A. AI in Recruitment',
+        badge: 'Conceptual Simulation',
+        points: ['Job description clarity & bias-aware wording checks', 'Structured candidate-to-role skills mapping concepts', 'Recruitment funnel drop-off analytics (aggregated)'],
+        guardrail: 'Must never autonomously reject candidates or infer protected personal attributes.'
+      },
+      {
+        id: 'learning', title: 'B. AI in Learning',
+        badge: 'Conceptual Simulation',
+        points: ['Role-based learning recommendations from stated goals', 'Self-declared skill gap mapping to micro-modules', 'Adaptive scenario pacing based on learner choice'],
+        guardrail: 'Learners should retain visibility and override control over recommended pathways.'
+      },
+      {
+        id: 'engagement', title: 'C. AI in Engagement',
+        badge: 'Conceptual Simulation',
+        points: ['Anonymous pulse survey themes summarisation', 'Cohort-level engagement trend observation', 'Actionable manager listening prompts'],
+        guardrail: 'Minimum cohort thresholds protect anonymity; no individual sentiment surveillance.'
+      },
+      {
+        id: 'retention', title: 'D. AI in Talent Retention',
+        badge: 'Conceptual Simulation',
+        points: ['Aggregated workforce trend exploration', 'Internal mobility & career development suggestions', 'Retention strategy scenario planning'],
+        guardrail: 'Avoid opaque individual flight-risk scores that can bias appraisals or promotions.'
+      }
+    ];
+    let activeAi = aiModules[0].id;
+
+    function renderAiTabs() {
+      qs('#ai-tabs').innerHTML = aiModules.map(a =>
+        `<button type="button" data-ai="${a.id}" class="rounded-lg px-3.5 py-2 text-xs font-semibold transition border ${a.id === activeAi ? 'bg-cyan text-navy-950 border-cyan font-bold' : 'bg-white/5 text-slatex border-white/10 hover:text-white'}">${a.title}</button>`
+      ).join('');
+      const cur = aiModules.find(a => a.id === activeAi);
+      qs('#ai-detail').innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <h3 class="font-display text-xl font-bold text-white">${cur.title}</h3>
+          <span class="rounded-full bg-purple/20 border border-purple/40 px-3 py-0.5 text-[11px] font-semibold text-purple-light">${cur.badge}</span>
+        </div>
+        <ul class="grid sm:grid-cols-3 gap-3 mb-4">
+          ${cur.points.map(p => `<li class="rounded-xl bg-white/5 border border-white/10 p-3.5 text-sm text-white/90">${p}</li>`).join('')}
+        </ul>
+        <p class="text-xs text-accentgreen flex items-center gap-2"><i data-lucide="shield-check" class="w-4 h-4 shrink-0"></i> <span><strong>Ethical Boundary:</strong> ${cur.guardrail}</span></p>`;
+      qsa('[data-ai]').forEach(b => b.addEventListener('click', () => { activeAi = b.dataset.ai; renderAiTabs(); }));
+      if (window.lucide) lucide.createIcons();
+    }
+
+    /* ================= PEOPLE ANALYTICS (SYNTHETIC DEMO DATA) ================= */
+    const analyticsBase = {
+      All:        { part: 76, train: 82, eng: 74, hours: 14.2, challenge: 68, skill: 71, mix: [30, 24, 18, 16, 12], trend: [69, 71, 74, 77], hrsTrend: [11, 13, 15, 17] },
+      Engineering:{ part: 81, train: 86, eng: 77, hours: 18.5, challenge: 74, skill: 79, mix: [42, 18, 15, 15, 10], trend: [72, 75, 78, 81], hrsTrend: [14, 17, 20, 22] },
+      Consulting: { part: 79, train: 84, eng: 75, hours: 16.0, challenge: 71, skill: 74, mix: [28, 28, 20, 14, 10], trend: [70, 73, 76, 78], hrsTrend: [13, 15, 17, 19] },
+      Sales:      { part: 71, train: 75, eng: 70, hours: 11.4, challenge: 63, skill: 65, mix: [18, 30, 22, 20, 10], trend: [65, 68, 70, 73], hrsTrend: [9, 10, 12, 14] },
+      HR:         { part: 85, train: 89, eng: 80, hours: 15.8, challenge: 78, skill: 76, mix: [20, 32, 18, 18, 12], trend: [75, 78, 80, 83], hrsTrend: [12, 14, 16, 19] },
+      Operations: { part: 66, train: 74, eng: 68, hours: 9.8,  challenge: 57, skill: 62, mix: [22, 20, 26, 20, 12], trend: [63, 66, 68, 71], hrsTrend: [8, 9, 10, 12] }
+    };
+    const periodMultiplier = { FY2026: 1, Q1: 0.94, Q2: 0.98, Q3: 1.02, Q4: 1.05 };
+    let barChart = null, lineChart = null, doughnutChart = null;
+
+    function getFilteredAnalytics() {
+      const dept = qs('#filter-dept').value;
+      const period = qs('#filter-period').value;
+      const d = analyticsBase[dept] || analyticsBase.All;
+      const m = periodMultiplier[period] || 1;
+      const clamp = (v) => Math.min(98, Math.max(40, Math.round(v * m)));
+      return {
+        dept, period,
+        part: clamp(d.part),
+        train: clamp(d.train),
+        eng: clamp(d.eng),
+        hours: (d.hours * m).toFixed(1),
+        challenge: clamp(d.challenge),
+        skill: clamp(d.skill),
+        mix: d.mix,
+        trend: d.trend.map(v => Math.min(95, Math.round(v * (period === 'FY2026' ? 1 : m)))),
+        hrsTrend: d.hrsTrend.map(v => +(v * (period === 'FY2026' ? 1 : m)).toFixed(1))
+      };
+    }
+
+    function renderAnalyticsCharts() {
+      const data = getFilteredAnalytics();
+      qs('#analytics-kpis').innerHTML = [
+        ['Workforce Participation', `${data.part}%`, 'text-cyan'],
+        ['Training Completion', `${data.train}%`, 'text-purple-light'],
+        ['Engagement Index', `${data.eng}/100`, 'text-accentgreen'],
+        ['Avg Learning Hours', `${data.hours}h`, 'text-white'],
+        ['Team Challenge Rate', `${data.challenge}%`, 'text-amber-300'],
+        ['Skill Progression', `${data.skill}%`, 'text-cyan']
+      ].map(([label, val, color]) => `
+        <div class="glass rounded-xl p-4">
+          <span class="block text-[11px] text-slatex">${label}</span>
+          <span class="mt-1 block font-display text-2xl font-bold tabular ${color}">${val}</span>
+          <span class="text-[10px] text-slatex/70">Fictional demo</span>
+        </div>`).join('');
+
+      if (!window.Chart) return;
+      Chart.defaults.color = '#8992A8';
+      Chart.defaults.font.family = 'Inter, sans-serif';
+
+      const depts = ['Engineering', 'Consulting', 'Sales', 'HR', 'Operations'];
+      const m = periodMultiplier[data.period] || 1;
+      const barTrain = depts.map(k => Math.min(98, Math.round(analyticsBase[k].train * m)));
+      const barChall = depts.map(k => Math.min(98, Math.round(analyticsBase[k].challenge * m)));
+
+      if (barChart) barChart.destroy();
+      barChart = new Chart(qs('#chart-bar'), {
+        type: 'bar',
+        data: {
+          labels: depts,
+          datasets: [
+            { label: 'Training Completion %', data: barTrain, backgroundColor: data.dept === 'All' ? '#7657FF' : depts.map(k => k === data.dept ? '#27D9E8' : 'rgba(118,87,255,0.28)'), borderRadius: 6 },
+            { label: 'Team Challenge %', data: barChall, backgroundColor: data.dept === 'All' ? '#36D399' : depts.map(k => k === data.dept ? '#36D399' : 'rgba(54,211,153,0.25)'), borderRadius: 6 }
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { labels: { color: '#F7F8FC', boxWidth: 12 } } },
+          scales: { y: { beginAtZero: true, max: 100, grid: { color: 'rgba(255,255,255,0.06)' } }, x: { grid: { display: false } } }
+        }
+      });
+
+      if (doughnutChart) doughnutChart.destroy();
+      doughnutChart = new Chart(qs('#chart-doughnut'), {
+        type: 'doughnut',
+        data: {
+          labels: ['AI & Data', 'Communication', 'Problem Solving', 'Leadership', 'Agile Ops'],
+          datasets: [{ data: data.mix, backgroundColor: ['#7657FF', '#27D9E8', '#36D399', '#FBBF24', '#8992A8'], borderColor: '#101426', borderWidth: 3 }]
+        },
+        options: { responsive: true, maintainAspectRatio: false, cutout: '62%', plugins: { legend: { position: 'bottom', labels: { color: '#F7F8FC', boxWidth: 10, padding: 10 } } } }
+      });
+
+      if (lineChart) lineChart.destroy();
+      lineChart = new Chart(qs('#chart-line'), {
+        type: 'line',
+        data: {
+          labels: data.period === 'FY2026' ? ['Q1 2026', 'Q2 2026', 'Q3 2026', 'Q4 2026'] : ['Month 1', 'Month 2', 'Month 3', 'End Snapshot'],
+          datasets: [
+            { label: 'Engagement Index (/100)', data: data.trend, borderColor: '#27D9E8', backgroundColor: 'rgba(39,217,232,0.12)', fill: true, tension: 0.35, pointRadius: 5 },
+            { label: 'Avg Learning Hours', data: data.hrsTrend, borderColor: '#7657FF', backgroundColor: 'transparent', borderDash: [6, 4], tension: 0.35, pointRadius: 5, yAxisID: 'y1' }
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { labels: { color: '#F7F8FC' } } },
+          scales: {
+            y: { min: 50, max: 100, grid: { color: 'rgba(255,255,255,0.06)' }, title: { display: true, text: 'Engagement Index' } },
+            y1: { position: 'right', min: 0, max: 30, grid: { display: false }, title: { display: true, text: 'Learning Hours' } },
+            x: { grid: { display: false } }
+          }
+        }
+      });
+    }
+
+    qs('#filter-dept').addEventListener('change', renderAnalyticsCharts);
+    qs('#filter-period').addEventListener('change', renderAnalyticsCharts);
+
+    /* ================= PRODUCTIVITY QUEST (5-LEVEL SIMULATION) ================= */
+    const l1IdealOrder = ['urgent_report', 'team_meeting', 'emp_query', 'pending_project', 'routine_doc'];
+    const l1Tasks = [
+      { id: 'routine_doc', label: 'Complete routine documentation', tag: 'Low Urgency · Low Impact' },
+      { id: 'emp_query', label: 'Respond to an employee query', tag: 'Medium Urgency · Support' },
+      { id: 'urgent_report', label: 'Submit an urgent client report', tag: 'High Urgency · High Impact' },
+      { id: 'pending_project', label: 'Review a pending project', tag: 'Medium Urgency · Strategic' },
+      { id: 'team_meeting', label: 'Attend a scheduled team meeting', tag: 'Time-Bound · Alignment' }
+    ];
+
+    const questState = {
+      phase: 'intro', // intro, level1..level5, results
+      scores: { prio: 0, time: 0, decision: 0, problem: 0, team: 0 },
+      badges: [],
+      l1Order: [...l1Tasks],
+      l1Submitted: false,
+      l2Step: 0, l2Answers: [], l2Submitted: false,
+      l2TimeLeft: 90,
+      l3Choice: null, l3Submitted: false,
+      l4Choice: null, l4Submitted: false,
+      l5Choice: null, l5Submitted: false,
+      feedback: ''
+    };
+    let timerInterval = null;
+    let radarChart = null;
+
+    function totalScore() {
+      const s = questState.scores;
+      return s.prio + s.time + s.decision + s.problem + s.team;
+    }
+
+    function stopLevelTimer() {
+      if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+      qs('#hud-timer-box').classList.add('hidden');
+    }
+
+    function startLevel2Timer() {
+      stopLevelTimer();
+      questState.l2TimeLeft = 90;
+      const box = qs('#hud-timer-box');
+      const el = qs('#hud-timer');
+      box.classList.remove('hidden');
+      const draw = () => {
+        const m = String(Math.floor(questState.l2TimeLeft / 60)).padStart(2, '0');
+        const s = String(questState.l2TimeLeft % 60).padStart(2, '0');
+        el.textContent = `${m}:${s}`;
+      };
+      draw();
+      timerInterval = setInterval(() => {
+        questState.l2TimeLeft = Math.max(0, questState.l2TimeLeft - 1);
+        draw();
+        if (questState.l2TimeLeft === 0) {
+          stopLevelTimer();
+          if (!questState.l2Submitted) evaluateLevel2(true);
+        }
+      }, 1000);
+    }
+
+    function updateHud(levelNum, label) {
+      const show = questState.phase !== 'intro';
+      qs('#quest-hud').classList.toggle('hidden', !show);
+      qs('#quest-progress-bar').classList.toggle('hidden', !show);
+      qs('#hud-score').textContent = totalScore();
+      qs('#hud-level').textContent = Math.min(5, levelNum);
+      const pct = questState.phase === 'results' ? 100 : levelNum * 20;
+      qs('#progress-label').textContent = label;
+      qs('#progress-pct').textContent = `${pct}%`;
+      qs('#progress-fill').style.width = `${pct}%`;
+      qs('#badge-strip').innerHTML = questState.badges.map(b =>
+        `<span class="inline-flex items-center gap-1 rounded-full bg-accentgreen/15 border border-accentgreen/35 px-2.5 py-0.5 text-[11px] font-semibold text-accentgreen"><i data-lucide="award" class="w-3 h-3"></i>${b}</span>`
+      ).join('');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function resetQuest() {
+      stopLevelTimer();
+      questState.phase = 'intro';
+      questState.scores = { prio: 0, time: 0, decision: 0, problem: 0, team: 0 };
+      questState.badges = [];
+      questState.l1Order = [...l1Tasks];
+      questState.l1Submitted = false;
+      questState.l2Step = 0; questState.l2Answers = []; questState.l2Submitted = false;
+      questState.l3Choice = null; questState.l3Submitted = false;
+      questState.l4Choice = null; questState.l4Submitted = false;
+      questState.l5Choice = null; questState.l5Submitted = false;
+      questState.feedback = '';
+      renderQuest();
+    }
+
+    function renderQuest() {
+      const stage = qs('#quest-stage');
+      if (questState.phase === 'intro') {
+        updateHud(0, '');
+        stage.innerHTML = `
+          <div class="grid md:grid-cols-12 gap-8 items-center">
+            <div class="md:col-span-7 space-y-4">
+              <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">Ready to step into the simulated workplace?</h2>
+              <p class="text-sm sm:text-base text-slatex leading-relaxed">Complete five short scenario-based missions covering key everyday workplace skills. Your score updates transparently after each decision with rule-based coaching feedback — no account required.</p>
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs">
+                <div class="rounded-xl bg-navy-900/70 p-3 border border-white/10"><strong class="text-cyan block">Level 1</strong>Task Prioritisation (20)</div>
+                <div class="rounded-xl bg-navy-900/70 p-3 border border-white/10"><strong class="text-purple-light block">Level 2</strong>Time Management (20)</div>
+                <div class="rounded-xl bg-navy-900/70 p-3 border border-white/10"><strong class="text-accentgreen block">Level 3</strong>Decision-Making (20)</div>
+                <div class="rounded-xl bg-navy-900/70 p-3 border border-white/10"><strong class="text-amber-300 block">Level 4</strong>Problem-Solving (20)</div>
+                <div class="rounded-xl bg-navy-900/70 p-3 border border-white/10"><strong class="text-cyan block">Level 5</strong>Team Collaboration (20)</div>
+                <div class="rounded-xl bg-navy-900/70 p-3 border border-white/10"><strong class="text-white block">Output</strong>Radar Report + Export</div>
+              </div>
+              <button type="button" id="start-quest-btn" class="mt-2 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-purple to-cyan px-6 py-3 text-sm font-bold text-navy-950 shadow-lg hover:opacity-95 transition">
+                <i data-lucide="play" class="w-4 h-4"></i> Start Productivity Quest
+              </button>
+            </div>
+            <div class="md:col-span-5 rounded-2xl bg-navy-900/80 border border-white/10 p-6 space-y-3">
+              <h3 class="font-display font-bold text-white text-sm uppercase tracking-wider">Scoring Interpretation Bands</h3>
+              <div class="space-y-2 text-xs">
+                <div class="flex justify-between rounded-lg bg-accentgreen/10 px-3 py-2 text-accentgreen"><span>80–100</span><span>Strong performance in simulation</span></div>
+                <div class="flex justify-between rounded-lg bg-cyan/10 px-3 py-2 text-cyan"><span>60–79</span><span>Developing workplace competencies</span></div>
+                <div class="flex justify-between rounded-lg bg-amber-400/10 px-3 py-2 text-amber-300"><span>40–59</span><span>Improvement opportunities</span></div>
+                <div class="flex justify-between rounded-lg bg-rose-400/10 px-3 py-2 text-rose-300"><span>Below 40</span><span>Further practice recommended</span></div>
+              </div>
+            </div>
+          </div>`;
+        qs('#start-quest-btn').addEventListener('click', () => { questState.phase = 'level1'; renderQuest(); });
+        if (window.lucide) lucide.createIcons();
+        return;
+      }
+
+      if (questState.phase === 'level1') {
+        updateHud(1, 'Level 1 of 5 — The Morning Planner (Task Prioritisation)');
+        stage.innerHTML = `
+          <div class="space-y-5">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-cyan">Level 1 · Task Prioritisation (20 pts)</span>
+              <h2 class="mt-1 font-display text-2xl font-bold text-white">The Morning Planner</h2>
+              <p class="mt-2 text-sm text-slatex">You arrive at work and have five tasks. Use the arrows to rank them from <strong>P1 (Highest Priority)</strong> at the top to <strong>P5 (Lowest Priority)</strong> at the bottom.</p>
+            </div>
+            <div class="space-y-2.5" id="l1-list">
+              ${questState.l1Order.map((task, idx) => `
+                <div class="flex items-center justify-between gap-3 rounded-xl bg-navy-900/80 border border-white/10 p-3.5">
+                  <div class="flex items-center gap-3">
+                    <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-purple/25 text-xs font-bold text-purple-light tabular">P${idx + 1}</span>
+                    <div>
+                      <div class="text-sm font-semibold text-white">${task.label}</div>
+                      <div class="text-[11px] text-slatex">${questState.l1Submitted ? task.tag : 'Use arrows to prioritise'}</div>
+                    </div>
+                  </div>
+                  ${questState.l1Submitted ? '' : `
+                    <div class="flex gap-1.5">
+                      <button type="button" data-move="up" data-idx="${idx}" ${idx === 0 ? 'disabled' : ''} aria-label="Move up" class="rounded-lg border border-white/15 bg-white/5 p-2 text-white hover:bg-white/10 disabled:opacity-30"><i data-lucide="chevron-up" class="w-4 h-4"></i></button>
+                      <button type="button" data-move="down" data-idx="${idx}" ${idx === 4 ? 'disabled' : ''} aria-label="Move down" class="rounded-lg border border-white/15 bg-white/5 p-2 text-white hover:bg-white/10 disabled:opacity-30"><i data-lucide="chevron-down" class="w-4 h-4"></i></button>
+                    </div>`}
+                </div>`).join('')}
+            </div>
+            ${questState.l1Submitted ? `
+              <div class="rounded-xl border border-cyan/35 bg-cyan/10 p-4 text-sm text-white/95">
+                <strong class="text-cyan block mb-1">Rule-Based Feedback — Scored ${questState.scores.prio}/20</strong>
+                ${questState.feedback}
+              </div>
+              <button type="button" id="to-l2" class="rounded-xl bg-gradient-to-r from-purple to-cyan px-6 py-3 text-sm font-bold text-navy-950">Continue to Level 2 →</button>
+            ` : `
+              <button type="button" id="submit-l1" class="rounded-xl bg-gradient-to-r from-purple to-cyan px-6 py-3 text-sm font-bold text-navy-950">Evaluate Priority Order</button>
+            `}
+          </div>`;
+        qsa('[data-move]').forEach(btn => btn.addEventListener('click', () => {
+          const i = parseInt(btn.dataset.idx, 10);
+          const dir = btn.dataset.move === 'up' ? -1 : 1;
+          const arr = questState.l1Order;
+          [arr[i], arr[i + dir]] = [arr[i + dir], arr[i]];
+          renderQuest();
+        }));
+        const sub = qs('#submit-l1');
+        if (sub) sub.addEventListener('click', () => {
+          let exact = 0;
+          questState.l1Order.forEach((t, idx) => {
+            const idealIdx = l1IdealOrder.indexOf(t.id);
+            const dist = Math.abs(idx - idealIdx);
+            exact += Math.max(0, 4 - dist * 1.5);
+          });
+          questState.scores.prio = Math.min(20, Math.round(exact));
+          if (questState.scores.prio >= 16) questState.badges.push('Priority Strategist');
+          questState.feedback = `Urgent client commitments and scheduled alignment meetings usually sit ahead of pending reviews and routine paperwork. Your order earned ${questState.scores.prio}/20 based on proximity to the urgency-impact sequence.`;
+          questState.l1Submitted = true;
+          renderQuest();
+        });
+        const next = qs('#to-l2');
+        if (next) next.addEventListener('click', () => { questState.phase = 'level2'; startLevel2Timer(); renderQuest(); });
+        if (window.lucide) lucide.createIcons();
+        return;
+      }
+
+      if (questState.phase === 'level2') {
+        updateHud(2, 'Level 2 of 5 — The Deadline Challenge (Time Management)');
+        const questions = [
+          {
+            q: 'You have 90 minutes left before end-of-day. Three items arrive: (A) a 45-min executive deck correction due tomorrow at 9 AM, (B) a 20-min routine Slack poll, (C) a 40-min data check blocking a teammate now. What is the best time block?',
+            opts: [
+              { id: 'a', text: 'Complete the teammate data check (40m), spend 45m on the executive deck correction, and defer the routine poll.', pts: 10 },
+              { id: 'b', text: 'Multitask across all three simultaneously while answering incoming emails.', pts: 2 },
+              { id: 'c', text: 'Finish the routine poll first for a quick win, then start whichever task feels easiest.', pts: 5 }
+            ]
+          },
+          {
+            q: 'Halfway through the work block, an optional brainstorming invite appears for the same time slot. How do you protect focus?',
+            opts: [
+              { id: 'a', text: 'Decline politely, request meeting notes async, and finish your high-priority milestone.', pts: 10 },
+              { id: 'b', text: 'Join with camera off while trying to type the deliverable in parallel.', pts: 3 },
+              { id: 'c', text: 'Accept the invite and postpone the blocked deliverable to late night.', pts: 5 }
+            ]
+          }
+        ];
+        stage.innerHTML = `
+          <div class="space-y-6">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-purple-light">Level 2 · Time Management (20 pts)</span>
+              <h2 class="mt-1 font-display text-2xl font-bold text-white">The Deadline Challenge</h2>
+              <p class="mt-1 text-sm text-slatex">Make focused scheduling decisions before the simulated countdown expires.</p>
+            </div>
+            ${questions.map((item, qi) => `
+              <div class="rounded-2xl bg-navy-900/75 border border-white/10 p-5 space-y-3">
+                <p class="text-sm font-semibold text-white">${qi + 1}. ${item.q}</p>
+                <div class="space-y-2">
+                  ${item.opts.map(o => `
+                    <label class="flex items-start gap-3 rounded-xl border p-3 text-sm cursor-pointer transition ${questState.l2Answers[qi] === o.id ? 'border-cyan bg-cyan/10 text-white' : 'border-white/10 bg-white/5 text-slatex hover:text-white'}">
+                      <input type="radio" name="l2q${qi}" value="${o.id}" ${questState.l2Answers[qi] === o.id ? 'checked' : ''} ${questState.l2Submitted ? 'disabled' : ''} class="mt-1 accent-cyan" />
+                      <span>${o.text}</span>
+                    </label>`).join('')}
+                </div>
+              </div>`).join('')}
+            ${questState.l2Submitted ? `
+              <div class="rounded-xl border border-cyan/35 bg-cyan/10 p-4 text-sm text-white/95">
+                <strong class="text-cyan block mb-1">Rule-Based Feedback — Scored ${questState.scores.time}/20</strong>
+                ${questState.feedback}
+              </div>
+              <button type="button" id="to-l3" class="rounded-xl bg-gradient-to-r from-purple to-cyan px-6 py-3 text-sm font-bold text-navy-950">Continue to Level 3 →</button>
+            ` : `
+              <button type="button" id="submit-l2" class="rounded-xl bg-gradient-to-r from-purple to-cyan px-6 py-3 text-sm font-bold text-navy-950">Lock In Time Plan</button>
+            `}
+          </div>`;
+        questions.forEach((_, qi) => {
+          qsa(`input[name="l2q${qi}"]`).forEach(r => r.addEventListener('change', () => { questState.l2Answers[qi] = r.value; }));
+        });
+        const sub = qs('#submit-l2');
+        if (sub) sub.addEventListener('click', () => {
+          if (!questState.l2Answers[0] || !questState.l2Answers[1]) {
+            showToast('Please select an answer for both time-management scenarios.');
+            return;
+          }
+          evaluateLevel2(false);
+        });
+        const next = qs('#to-l3');
+        if (next) next.addEventListener('click', () => { questState.phase = 'level3'; renderQuest(); });
+        return;
+      }
+
+      if (questState.phase === 'level3') {
+        updateHud(3, 'Level 3 of 5 — The Critical Decision (Decision-Making)');
+        const opts = [
+          { id: 'a', pts: 20, text: 'Assess severity, communicate transparently to stakeholders with impact & options, and propose a phased delivery mitigating core risk.' },
+          { id: 'b', pts: 12, text: 'Ask the team member to fix it quietly overnight and delay informing stakeholders until morning.' },
+          { id: 'c', pts: 6, text: 'Submit the flawed work on time without disclosure to avoid missing the calendar deadline.' },
+          { id: 'd', pts: 14, text: 'Escalate immediately to senior leadership without gathering root facts or a mitigation proposal.' }
+        ];
+        renderSingleChoiceLevel(stage, {
+          kicker: 'Level 3 · Decision-Making (20 pts)',
+          title: 'The Critical Decision',
+          desc: 'A team member reports an unexpected data-integrity issue four hours before a major client deadline. Which decision-making approach do you choose?',
+          opts, selected: questState.l3Choice, submitted: questState.l3Submitted,
+          scoreKey: 'decision', badge: 'Calm Decision Maker',
+          feedbackGood: 'Balanced decision-making pairs factual risk assessment with early transparent communication and clear fallback options.',
+          nextLabel: 'Continue to Level 4 →',
+          onSelect: (id) => { questState.l3Choice = id; },
+          onSubmit: () => { questState.l3Submitted = true; },
+          onNext: () => { questState.phase = 'level4'; renderQuest(); }
+        });
+        return;
+      }
+
+      if (questState.phase === 'level4') {
+        updateHud(4, 'Level 4 of 5 — The Problem-Solving Mission');
+        const opts = [
+          { id: 'a', pts: 20, text: 'Map the workflow end-to-end with the team, locate handover bottlenecks, establish clear owners, and test a lightweight daily sync.' },
+          { id: 'b', pts: 10, text: 'Increase status-report emails per day without changing how handovers happen.' },
+          { id: 'c', pts: 14, text: 'Reassign delayed tasks to the top performer immediately to hit this week’s deadline.' },
+          { id: 'd', pts: 5, text: 'Issue a warning memo reminding everyone to communicate better.' }
+        ];
+        renderSingleChoiceLevel(stage, {
+          kicker: 'Level 4 · Problem-Solving (20 pts)',
+          title: 'The Problem-Solving Mission',
+          desc: 'A department is experiencing recurring handover delays and communication gaps between analysts and project leads. Select the most sustainable corrective action.',
+          opts, selected: questState.l4Choice, submitted: questState.l4Submitted,
+          scoreKey: 'problem', badge: 'Systems Troubleshooter',
+          feedbackGood: 'Effective problem-solving targets structural bottlenecks and ownership clarity rather than blaming individuals or overloading high performers.',
+          nextLabel: 'Continue to Level 5 →',
+          onSelect: (id) => { questState.l4Choice = id; },
+          onSubmit: () => { questState.l4Submitted = true; },
+          onNext: () => { questState.phase = 'level5'; renderQuest(); }
+        });
+        return;
+      }
+
+      if (questState.phase === 'level5') {
+        updateHud(5, 'Level 5 of 5 — The Teamwork Mission (Collaboration)');
+        const opts = [
+          { id: 'a', pts: 20, text: 'Facilitate a structured conversation where all voices are heard, make current workload visible, and rebalance tasks collaboratively.' },
+          { id: 'b', pts: 11, text: 'Decide the split alone behind closed doors to end the disagreement quickly.' },
+          { id: 'c', pts: 6, text: 'Let the disagreement play out on its own so the team learns to handle conflict.' },
+          { id: 'd', pts: 14, text: 'Take on the disputed extra tasks yourself to keep the peace.' }
+        ];
+        renderSingleChoiceLevel(stage, {
+          kicker: 'Level 5 · Team Collaboration (20 pts)',
+          title: 'The Teamwork Mission',
+          desc: 'Your team is facing open disagreement and uneven task distribution ahead of a quarterly milestone. Choose your conflict-resolution strategy.',
+          opts, selected: questState.l5Choice, submitted: questState.l5Submitted,
+          scoreKey: 'team', badge: 'Collaborative Leader',
+          feedbackGood: 'Constructive collaboration relies on psychological safety, visible workloads, and shared agreement rather than avoidance or silent self-sacrifice.',
+          nextLabel: 'View Final Results Dashboard →',
+          onSelect: (id) => { questState.l5Choice = id; },
+          onSubmit: () => { questState.l5Submitted = true; },
+          onNext: () => { questState.phase = 'results'; renderQuest(); }
+        });
+        return;
+      }
+
+      if (questState.phase === 'results') {
+        stopLevelTimer();
+        updateHud(5, 'Simulation Complete — Results Dashboard');
+        const tot = totalScore();
+        const band = tot >= 80 ? ['Strong performance in this simulation', 'text-accentgreen', 'bg-accentgreen/15 border-accentgreen/40']
+                   : tot >= 60 ? ['Developing workplace competencies', 'text-cyan', 'bg-cyan/15 border-cyan/40']
+                   : tot >= 40 ? ['Improvement opportunities', 'text-amber-300', 'bg-amber-400/15 border-amber-400/40']
+                   : ['Further practice recommended', 'text-rose-300', 'bg-rose-400/15 border-rose-400/40'];
+        const dims = [
+          ['Task Prioritisation', questState.scores.prio],
+          ['Time Management', questState.scores.time],
+          ['Decision-Making', questState.scores.decision],
+          ['Problem-Solving', questState.scores.problem],
+          ['Team Collaboration', questState.scores.team]
+        ];
+        const strengths = dims.filter(([, v]) => v >= 15).map(([n]) => n);
+        const gaps = dims.filter(([, v]) => v < 15).map(([n]) => n);
+
+        stage.innerHTML = `
+          <div class="space-y-8">
+            <div class="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-6">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-cyan">Final Simulation Report</span>
+                <h2 class="mt-1 font-display text-3xl sm:text-4xl font-bold text-white">Your Productivity Quest Score: <span class="text-cyan tabular">${tot}</span><span class="text-slatex text-xl">/100</span></h2>
+                <span class="mt-3 inline-block rounded-full border px-3.5 py-1 text-xs font-semibold ${band[2]} ${band[1]}">${band[0]}</span>
+              </div>
+              <div class="flex flex-wrap gap-2.5">
+                <button type="button" id="download-report-btn" class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-purple to-cyan px-4 py-2.5 text-sm font-bold text-navy-950 hover:opacity-95"><i data-lucide="download" class="w-4 h-4"></i> Download Report</button>
+                <button type="button" id="restart-quest-btn" class="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-4 py-2.5 text-sm font-semibold text-white hover:bg-white/10"><i data-lucide="rotate-ccw" class="w-4 h-4"></i> Restart</button>
+              </div>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-6 items-center">
+              <div class="lg:col-span-6 rounded-2xl bg-navy-900/75 border border-white/10 p-5">
+                <h3 class="font-display text-base font-bold text-white mb-2">Five-Dimension Competency Radar</h3>
+                <div class="relative h-72"><canvas id="chart-radar"></canvas></div>
+              </div>
+              <div class="lg:col-span-6 space-y-4">
+                ${dims.map(([name, val]) => `
+                  <div>
+                    <div class="flex justify-between text-xs mb-1">
+                      <span class="text-white font-medium">${name}</span>
+                      <span class="tabular text-cyan font-semibold">${val} / 20</span>
+                    </div>
+                    <div class="h-2 rounded-full bg-white/10 overflow-hidden">
+                      <div class="h-full rounded-full bg-gradient-to-r from-purple to-cyan progress-fill" style="width:${val * 5}%"></div>
+                    </div>
+                  </div>`).join('')}
+              </div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-4">
+              <div class="rounded-2xl bg-navy-900/75 border border-white/10 p-5">
+                <h3 class="font-display text-sm font-bold text-accentgreen uppercase tracking-wider mb-2">Strengths in Simulation</h3>
+                <p class="text-sm text-slatex">${strengths.length ? strengths.join(', ') : 'Balanced baseline — replay to strengthen priority and decision reasoning.'}</p>
+              </div>
+              <div class="rounded-2xl bg-navy-900/75 border border-white/10 p-5">
+                <h3 class="font-display text-sm font-bold text-amber-300 uppercase tracking-wider mb-2">Improvement Areas</h3>
+                <p class="text-sm text-slatex">${gaps.length ? gaps.join(', ') : 'No major gaps flagged in this scenario run. Try exploring ethical HR trade-offs next.'}</p>
+              </div>
+              <div class="rounded-2xl bg-navy-900/75 border border-white/10 p-5">
+                <h3 class="font-display text-sm font-bold text-cyan uppercase tracking-wider mb-2">Suggested Next Steps</h3>
+                <p class="text-sm text-slatex">Explore the <button type="button" data-goto="research" class="text-cyan underline">Research Hub</button> conceptual framework or read our article on measuring productivity ethically.</p>
+              </div>
+            </div>
+
+            <div class="rounded-xl border border-amber-400/30 bg-amber-400/10 p-4 text-xs text-amber-100 leading-relaxed">
+              <strong>Important Disclaimer:</strong> These results are specific to this five-scenario rule-based simulation. They do <strong>not</strong> constitute an AI assessment and <strong>cannot</strong> establish actual workplace productivity, job performance, or employee potential.
+            </div>
+          </div>`;
+
+        setTimeout(renderRadarChart, 40);
+        qs('#restart-quest-btn').addEventListener('click', resetQuest);
+        qs('#download-report-btn').addEventListener('click', downloadQuestReport);
+        const goRes = qs('[data-goto="research"]');
+        if (goRes) goRes.addEventListener('click', () => navigate('research'));
+        if (window.lucide) lucide.createIcons();
+      }
+    }
+
+    function evaluateLevel2(timedOut) {
+      stopLevelTimer();
+      const map0 = { a: 10, b: 2, c: 5 };
+      const map1 = { a: 10, b: 3, c: 5 };
+      const p0 = map0[questState.l2Answers[0]] || 0;
+      const p1 = map1[questState.l2Answers[1]] || 0;
+      questState.scores.time = p0 + p1;
+      if (questState.scores.time >= 18) questState.badges.push('Focus Guardian');
+      questState.feedback = timedOut
+        ? `Time expired. Scored ${questState.scores.time}/20 based on selections made. Protecting uninterrupted blocks for high-impact deliverables reduces context switching.`
+        : `Scored ${questState.scores.time}/20. Sequencing unblocking tasks ahead of routine polls and declining low-value multitasking protects focus.`;
+      questState.l2Submitted = true;
+      renderQuest();
+    }
+
+    function renderSingleChoiceLevel(stage, cfg) {
+      stage.innerHTML = `
+        <div class="space-y-5">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-accentgreen">${cfg.kicker}</span>
+            <h2 class="mt-1 font-display text-2xl font-bold text-white">${cfg.title}</h2>
+            <p class="mt-2 text-sm text-slatex">${cfg.desc}</p>
+          </div>
+          <div class="space-y-2.5">
+            ${cfg.opts.map(o => `
+              <label class="flex items-start gap-3 rounded-xl border p-4 text-sm cursor-pointer transition ${cfg.selected === o.id ? 'border-cyan bg-cyan/10 text-white' : 'border-white/10 bg-navy-900/70 text-slatex hover:text-white'}">
+                <input type="radio" name="lvl-opt" value="${o.id}" ${cfg.selected === o.id ? 'checked' : ''} ${cfg.submitted ? 'disabled' : ''} class="mt-1 accent-cyan" />
+                <span>${o.text}</span>
+              </label>`).join('')}
+          </div>
+          ${cfg.submitted ? `
+            <div class="rounded-xl border border-cyan/35 bg-cyan/10 p-4 text-sm text-white/95">
+              <strong class="text-cyan block mb-1">Rule-Based Feedback — Scored ${questState.scores[cfg.scoreKey]}/20</strong>
+              ${cfg.feedbackGood}
+            </div>
+            <button type="button" id="lvl-next" class="rounded-xl bg-gradient-to-r from-purple to-cyan px-6 py-3 text-sm font-bold text-navy-950">${cfg.nextLabel}</button>
+          ` : `
+            <button type="button" id="lvl-submit" class="rounded-xl bg-gradient-to-r from-purple to-cyan px-6 py-3 text-sm font-bold text-navy-950">Submit Decision</button>
+          `}
+        </div>`;
+      qsa('input[name="lvl-opt"]').forEach(r => r.addEventListener('change', () => cfg.onSelect(r.value)));
+      const sub = qs('#lvl-submit');
+      if (sub) sub.addEventListener('click', () => {
+        const sel = qs('input[name="lvl-opt"]:checked');
+        if (!sel) { showToast('Please choose one option before submitting.'); return; }
+        const chosen = cfg.opts.find(o => o.id === sel.value);
+        questState.scores[cfg.scoreKey] = chosen ? chosen.pts : 0;
+        if (questState.scores[cfg.scoreKey] >= 18) questState.badges.push(cfg.badge);
+        cfg.onSubmit();
+        renderQuest();
+      });
+      const nxt = qs('#lvl-next');
+      if (nxt) nxt.addEventListener('click', cfg.onNext);
+    }
+
+    function renderRadarChart() {
+      const canvas = qs('#chart-radar');
+      if (!canvas || !window.Chart) return;
+      if (radarChart) radarChart.destroy();
+      const s = questState.scores;
+      radarChart = new Chart(canvas, {
+        type: 'radar',
+        data: {
+          labels: ['Task Prioritisation', 'Time Management', 'Decision-Making', 'Problem-Solving', 'Team Collaboration'],
+          datasets: [{
+            label: 'Your Simulation Score (/20)',
+            data: [s.prio, s.time, s.decision, s.problem, s.team],
+            backgroundColor: 'rgba(118, 87, 255, 0.25)',
+            borderColor: '#27D9E8',
+            borderWidth: 2,
+            pointBackgroundColor: '#36D399',
+            pointRadius: 4
+          }]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          scales: {
+            r: {
+              min: 0, max: 20,
+              ticks: { stepSize: 5, color: '#8992A8', backdropColor: 'transparent' },
+              grid: { color: 'rgba(255,255,255,0.1)' },
+              angleLines: { color: 'rgba(255,255,255,0.1)' },
+              pointLabels: { color: '#F7F8FC', font: { size: 11, weight: '600' } }
+            }
+          },
+          plugins: { legend: { display: false } }
+        }
+      });
+    }
+
+    function downloadQuestReport() {
+      const s = questState.scores;
+      const tot = totalScore();
+      const text = [
+        'GAMIFYHR INDIA — PRODUCTIVITY QUEST SIMULATION REPORT',
+        '======================================================',
+        `Date: ${new Date().toLocaleString()}`,
+        `Total Score: ${tot} / 100`,
+        '',
+        'Competency Breakdown (Deterministic Rule-Based Scoring):',
+        `- Task Prioritisation: ${s.prio} / 20`,
+        `- Time Management:     ${s.time} / 20`,
+        `- Decision-Making:     ${s.decision} / 20`,
+        `- Problem-Solving:     ${s.problem} / 20`,
+        `- Team Collaboration:  ${s.team} / 20`,
+        '',
+        `Badges Earned: ${questState.badges.length ? questState.badges.join(', ') : 'None yet'}`,
+        '',
+        'DISCLAIMER:',
+        'This report reflects responses in a five-scenario learning simulation.',
+        'It is NOT an AI assessment, scientifically validated productivity test,',
+        'or measure of actual employee performance or workplace potential.'
+      ].join('\n');
+      const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'gamifyhr-productivity-quest-report.txt';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast('Simulation report downloaded.');
+    }
+
+    /* ================= BLOG SYSTEM ================= */
+    const blogCategories = ['All', 'AI in HR', 'Gamification', 'HR Technology', 'People Analytics', 'Employee Engagement', 'Future of Work', 'Indian HR Practices'];
+    const blogPosts = [
+      {
+        id: 'what-is-gamification',
+        title: 'What Is Gamification in Human Resource Management?',
+        cat: 'Gamification', read: '5 min read',
+        excerpt: 'Separating thoughtful behavioural design from superficial badges — how HR teams apply game mechanics to learning and onboarding.',
+        body: [
+          'Gamification in Human Resource Management refers to integrating structured game-design elements — such as clear goals, progression tracks, feedback loops, and team missions — into workplace processes that are not games themselves.',
+          'Rather than turning serious work into trivia, effective HR gamification borrows from behavioural science. Self-Determination Theory suggests that people engage most sustainably when they experience autonomy, a sense of growing competence, and meaningful connection with colleagues.',
+          'In practice, Indian organisations often explore gamification in onboarding journeys, compliance refreshers, and peer recognition. The crucial design test is simple: does the mechanic make learning clearer and fairer, or does it merely add distraction and competition?'
+        ]
+      },
+      {
+        id: 'ai-employee-engagement',
+        title: 'How AI Is Transforming Employee Engagement',
+        cat: 'AI in HR', read: '6 min read',
+        excerpt: 'Exploring anonymous pulse summarisation, adaptive learning nudges, and why human leadership remains irreplaceable.',
+        body: [
+          'Artificial Intelligence offers HR teams new ways to listen at scale — for example, summarising open-text feedback from anonymous pulse surveys so leaders can spot recurring themes faster.',
+          'However, technology cannot substitute for trust. When employees believe analytics tools are used for surveillance rather than support, engagement tends to erode rather than improve.',
+          'A responsible framework keeps AI advisory and cohort-based, ensuring minimum anonymity thresholds and keeping managers accountable for real follow-through conversations.'
+        ]
+      },
+      {
+        id: 'gamification-recruitment',
+        title: 'Gamification in Recruitment: Opportunities and Challenges',
+        cat: 'Indian HR Practices', read: '5 min read',
+        excerpt: 'Interactive job previews can help candidates understand real role trade-offs — if designed inclusively and validated fairly.',
+        body: [
+          'Situational judgement simulations and interactive role previews give early-career candidates a realistic window into day-to-day problem-solving before joining an organisation.',
+          'Yet HR leaders should be cautious about treating unvalidated game scores as automated hiring filters. Poorly designed timed tasks can inadvertently introduce accessibility barriers or test gaming familiarity instead of job readiness.',
+          'The safest deployment keeps gamified assessments paired with structured human interviews and transparent candidate feedback.'
+        ]
+      },
+      {
+        id: 'sap-successfactors',
+        title: 'SAP SuccessFactors and the Future of HR Technology',
+        cat: 'HR Technology', read: '6 min read',
+        excerpt: 'How core HRIS suites, skills ontologies, and interactive learning experiences fit together in enterprise IT ecosystems.',
+        body: [
+          'Large enterprises in India rely on core cloud HR platforms such as SAP SuccessFactors to unify employee records, performance reviews, learning libraries, and workforce planning.',
+          'The emerging opportunity lies in layering interactive, role-relevant micro-experiences on top of these foundational systems — turning static course catalogues into guided development pathways.',
+          'Integration discipline matters: data privacy, clear ownership, and minimal friction inside existing workflows determine whether employees actually adopt new digital tools.'
+        ]
+      },
+      {
+        id: 'measure-productivity',
+        title: 'How Organisations Can Measure Employee Productivity',
+        cat: 'People Analytics', read: '5 min read',
+        excerpt: 'Moving beyond activity counting toward meaningful outcomes, quality, collaboration health, and ethical analytics.',
+        body: [
+          'Measuring knowledge-work productivity solely through hours logged, keystrokes, or badge counts confuses visible activity with real value delivered.',
+          'Stronger people analytics practices pair outcome indicators (milestone quality, cycle times, customer value) with enabling health indicators (psychological safety, workload balance, and learning progress).',
+          'Importantly, self-assessment simulations like Productivity Quest belong in learning labs — not in individual performance appraisals.'
+        ]
+      },
+      {
+        id: 'improve-retention',
+        title: 'Can Gamification Improve Employee Retention?',
+        cat: 'Employee Engagement', read: '5 min read',
+        excerpt: 'Why recognition and progression are only one piece of the retention puzzle alongside fair pay, culture, and leadership.',
+        body: [
+          'It is tempting to assume that higher training completion automatically reduces attrition, yet empirical retention outcomes depend on far broader drivers — compensation competitiveness, career mobility, manager quality, and workload sustainability.',
+          'In our research framework, we treat the link between gamification and retention as a hypothesis (H3) rather than a proven fact. Meaningful recognition and visible skill progression may contribute positively to retention intentions when employees perceive the system as fair.',
+          'Organisations evaluating gamified HR should run transparent pilot studies rather than relying on unverified vendor claims.'
+        ]
+      }
+    ];
+    let activeBlogCat = 'All';
+
+    function renderBlog() {
+      qs('#blog-filters').innerHTML = blogCategories.map(c =>
+        `<button type="button" data-bcat="${c}" class="rounded-full px-3.5 py-1.5 text-xs font-semibold border transition ${c === activeBlogCat ? 'bg-cyan text-navy-950 border-cyan font-bold' : 'bg-white/5 text-slatex border-white/10 hover:text-white'}">${c}</button>`
+      ).join('');
+      const filtered = activeBlogCat === 'All' ? blogPosts : blogPosts.filter(p => p.cat === activeBlogCat);
+      qs('#blog-grid').innerHTML = filtered.length ? filtered.map(p => `
+        <article class="glass rounded-2xl p-6 flex flex-col justify-between card-hover">
+          <div>
+            <div class="flex items-center justify-between text-[11px] mb-3">
+              <span class="rounded-full bg-purple/15 text-purple-light px-2.5 py-0.5 font-semibold">${p.cat}</span>
+              <span class="text-slatex">${p.read}</span>
+            </div>
+            <h2 class="font-display text-xl font-bold text-white leading-snug">${p.title}</h2>
+            <p class="mt-2.5 text-sm text-slatex leading-relaxed">${p.excerpt}</p>
+          </div>
+          <button type="button" data-read="${p.id}" class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-cyan hover:underline">Read Article →</button>
+        </article>`).join('') : `<p class="text-slatex text-sm col-span-full">No articles in this category yet.</p>`;
+
+      qsa('[data-bcat]').forEach(b => b.addEventListener('click', () => { activeBlogCat = b.dataset.bcat; renderBlog(); }));
+      qsa('[data-read]').forEach(b => b.addEventListener('click', () => openArticle(b.dataset.read)));
+    }
+
+    function openArticle(id) {
+      const post = blogPosts.find(p => p.id === id);
+      if (!post) return;
+      qs('#blog-index').classList.add('hidden');
+      qs('#blog-reader').classList.remove('hidden');
+      qs('#blog-reader-content').innerHTML = `
+        <div class="flex flex-wrap items-center gap-3 text-xs">
+          <span class="rounded-full bg-purple/20 border border-purple/40 px-3 py-1 text-purple-light font-semibold">${post.cat}</span>
+          <span class="text-slatex">${post.read}</span>
+        </div>
+        <h1 class="font-display text-3xl sm:text-4xl font-bold text-white leading-tight">${post.title}</h1>
+        <div class="space-y-4 text-base text-softwhite/90 leading-relaxed pt-2">
+          ${post.body.map(p => `<p>${p}</p>`).join('')}
+        </div>
+        <div class="mt-6 pt-5 border-t border-white/10 text-xs text-slatex">
+          Published as part of the GAMIFYHR INDIA research prototype. No fabricated statistics are used in this article.
+        </div>`;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    qs('#blog-back-btn').addEventListener('click', () => {
+      qs('#blog-reader').classList.add('hidden');
+      qs('#blog-index').classList.remove('hidden');
+    });
+
+    /* ================= CONTACT & NEWSLETTER FORMS ================= */
+    qs('#contact-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = qs('#cf-name').value.trim();
+      const email = qs('#cf-email').value.trim();
+      const msg = qs('#cf-message').value.trim();
+      const consent = qs('#cf-consent').checked;
+      if (!name || !email || !email.includes('@') || !msg || !consent) {
+        showToast('Please complete required fields, enter a valid email, and accept consent.');
+        return;
+      }
+      const st = qs('#cf-status');
+      st.textContent = `Thank you, ${name}. Your inquiry regarding "${qs('#cf-interest').value}" has been recorded locally in this demo (no external server transmission).`;
+      st.classList.remove('hidden');
+      e.target.reset();
+      showToast('Demo inquiry submitted successfully.');
+    });
+
+    qs('#newsletter-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = qs('#nl-email').value.trim();
+      const consent = qs('#nl-consent').checked;
+      if (!email || !email.includes('@') || !consent) {
+        showToast('Enter a valid email and tick the consent checkbox to subscribe.');
+        return;
+      }
+      const st = qs('#nl-status');
+      st.textContent = `Subscribed ${email} for this demo session.`;
+      st.classList.remove('hidden');
+      e.target.reset();
+      showToast('Newsletter demo subscription confirmed.');
+    });
+
+    /* ================= INITIALISE ================= */
+    document.addEventListener('DOMContentLoaded', () => {
+      runCounters();
+      renderMechanics();
+      renderAiTabs();
+      renderBlog();
+      renderQuest();
+      if (window.lucide) lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
